@@ -16,6 +16,7 @@ import PlatformPage from './components/platform/PlatformPage'
 import ResumeBuilderPage from './features/career/pages/ResumeBuilderPage'
 import AtsScannerPage from './features/career/pages/AtsScannerPage'
 import ResumeRoosterPage from './features/career/pages/ResumeRoosterPage'
+import CompaniesPage from './features/career/pages/CompaniesPage'
 import ToolsPage from './features/tools/pages/ToolsPage'
 import ToolPage from './features/tools/pages/ToolPage'
 import SoundscapePage from './features/play/pages/SoundscapePage'
@@ -26,6 +27,7 @@ import { useHashRoute } from './router/hash-router'
 
 function renderRoute(route) {
   const roadmapMatch = route.match(/^\/career\/roadmaps\/([\w-]+)$/)
+  const companyMatch = route.match(/^\/career\/companies\/(.+)$/)
   const libraryBookMatch = route.match(/^\/learn\/library\/book\/([\w-]+)$/)
   const subjectMatch = route.match(/^\/learn\/subjects\/([\w-]+)$/)
   const toolMatch = route.match(/^\/tools\/([\w-]+)$/)
@@ -51,6 +53,8 @@ function renderRoute(route) {
   if (route === '/career/resume') return <ResumeBuilderPage />
   if (route === '/career/ats-scanner') return <AtsScannerPage />
   if (route === '/career/resume-rooster') return <ResumeRoosterPage />
+  if (route === '/career/companies') return <CompaniesPage key="companies-root" />
+  if (companyMatch) return <CompaniesPage key={`company-${companyMatch[1]}`} initialCompany={companyMatch[1]} />
   if (route === '/career/roadmaps') return <CareerPage />
   if (roadmapMatch) return <RoadmapDetailPage roadmapId={roadmapMatch[1]} />
   if (route === '/career') return <PlatformPage platformKey="career" />

@@ -248,10 +248,9 @@ export const PLATFORMS = [
         key: 'companies',
         label: 'Companies',
         href: '/career/companies',
-        status: 'planned',
-        desc: 'Target companies and what they look for.',
-        empty:
-          'This is where target companies will be profiled — what they hire for, the skills they weight and how students usually land there. Company notes are being gathered.',
+        status: 'live',
+        desc: 'Company-wise LeetCode questions across 470 companies.',
+        empty: '',
       },
       {
         key: 'resume',

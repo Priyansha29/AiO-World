@@ -14,6 +14,7 @@ const EXPLORE = [
   {
     ...CAREER,
     items: [
+      { label: 'Company-wise LeetCode', desc: 'Real interview questions across 470 companies', href: '#/career/companies' },
       { label: 'Software Engineer', desc: 'Full-stack from first tag to shipped portfolio', href: '#/career/roadmaps/full-stack' },
       { label: 'Frontend Developer', desc: 'Interfaces, interactions and a live portfolio', href: '#/career/roadmaps/frontend' },
       { label: 'AI Engineer', desc: 'Models, pipelines and a demo you can ship', href: '#/career/roadmaps/ai-engineer' },
