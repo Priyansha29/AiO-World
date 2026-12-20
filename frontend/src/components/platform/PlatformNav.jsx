@@ -32,11 +32,11 @@ function PlatformNav() {
       {platform.sections.map((section) => (
         <a
           key={section.href}
+          aria-current={route === section.href ? 'page' : undefined}
           className={`pf-nav__item${route === section.href || route.startsWith(`${section.href}/`) ? ' pf-nav__item--active' : ''}`}
           href={`#${section.href}`}
         >
           {section.label}
-          {section.status === 'live' && <span className="pf-nav__live">Live</span>}
         </a>
       ))}
     </nav>

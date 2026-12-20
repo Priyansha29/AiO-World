@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import Navbar from '../../../components/Navbar'
-import { findTool, toolCategory, toolCategoryIcon } from '../data/tools-data.jsx'
+import { findTool, toolCategory } from '../data/tools-data.jsx'
 import { TOOL_COMPONENTS } from '../data/tool-registry'
 import '../../../components/platform/platform.css'
 import '../tools.css'
@@ -50,24 +50,9 @@ export default function ToolPage({ toolId }) {
           </div>
         )}
 
-        {tool && tool.status !== 'live' && (
-          <div className="pf-empty" aria-label={`${tool.title} — on the roadmap`}>
-            <div className="pf-empty__glyph" aria-hidden>{toolCategoryIcon(tool.category)}</div>
-            <h2 className="pf-empty__title">
-              {tool.title} is on the Tools roadmap
-            </h2>
-            <p className="pf-empty__body">{tool.empty}</p>
-            <div className="pf-empty__ctas">
-              <a className="pf-btn pf-btn--primary" href="#/tools">
-                Back to Tools
-              </a>
-            </div>
-          </div>
-        )}
-
         {tool && tool.status === 'live' && Calculator && (
           <section className="tools-body" aria-label={tool.title}>
-            <Calculator />
+            <Calculator toolId={toolId} />
           </section>
         )}
       </div>

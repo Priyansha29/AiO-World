@@ -20,8 +20,8 @@ function buildView(categoryKey, value, fromId, toId) {
   return { status: { kind: 'valid', message }, result: converted }
 }
 
-function UnitConverter() {
-  const initial = CATEGORIES[0]
+function UnitConverter({ toolId }) {
+  const initial = toolId === 'data-rate-utilities' ? categoryByKey('data-rate') : CATEGORIES[0]
   const [category, setCategory] = useState(initial.key)
   const [value, setValue] = useState(initial.defaultValue)
   const [fromId, setFromId] = useState(initial.defaultFrom)
@@ -202,14 +202,14 @@ function UnitConverter() {
           type="button"
           className="tool-btn"
           onClick={() => {
-            const cat = categoryByKey('length')
-            setCategory('length')
+            const cat = initial
+            setCategory(cat.key)
             setFromId(cat.defaultFrom)
             setToId(cat.defaultTo)
             setValue(cat.defaultValue)
             setCopied('')
             setCopyFailed(false)
-            refresh('length', cat.defaultValue, cat.defaultFrom, cat.defaultTo)
+            refresh(cat.key, cat.defaultValue, cat.defaultFrom, cat.defaultTo)
           }}
         >
           Reset Example

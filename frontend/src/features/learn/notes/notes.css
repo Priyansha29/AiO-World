@@ -1,0 +1,28 @@
+.notes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+.note-form, .note-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+}
+.note-form { display: grid; gap: 1rem; }
+.note-form h2, .note-entry h3 { font-size: 1.18rem; font-weight: 600; }
+.note-form label { min-width: 0; display: grid; gap: .35rem; color: var(--ink-soft); font-size: .9rem; }
+.note-form :is(input, textarea, select) { width: 100%; min-width: 0; font-size: 1rem; background: var(--bg-soft); }
+.note-form textarea { resize: vertical; padding-block: .75rem; }
+.note-form input { scroll-margin-top: 10rem; }
+.notes-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; font-size: .9rem; }
+.notes-actions button { min-height: 42px; }
+.notes-actions button:hover { text-decoration: underline; }
+.note-entry { overflow-wrap: anywhere; margin-bottom: 1rem; }
+.note-entry p { white-space: pre-wrap; margin: .5rem 0; color: var(--ink-soft); }
+.note-entry a, .notes-actions span { color: var(--peach); font-size: .86rem; }
+.note-hint { color: var(--muted); }
+@media (max-width: 720px) {
+  .notes-layout { grid-template-columns: minmax(0, 1fr); }
+}

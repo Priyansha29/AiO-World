@@ -5,14 +5,6 @@ import { TOOLS, TOOL_CATEGORY_ORDER, toolCategory, toolGroupFilter } from '../da
 import '../../../components/platform/platform.css'
 import '../tools.css'
 
-function ToolBadge({ tool }) {
-  return tool.status === 'live' ? (
-    <span className="tools-chip tools-chip--live">Live</span>
-  ) : (
-    <span className="tools-chip tools-chip--planned">Planned</span>
-  )
-}
-
 export default function ToolsPage() {
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -28,7 +20,7 @@ export default function ToolsPage() {
           <p className="pf-hero__sub">
             Small utilities that end the tedious parts of student life — practical
             calculators for academics, career, developers, networking and everyday
-            use. Live tools are ready now; the rest are on the roadmap.
+            use.
           </p>
         </header>
 
@@ -46,7 +38,6 @@ export default function ToolsPage() {
           countLabel="tool"
           searchLabel="Search tools"
           hrefFor={(tool) => tool.href ?? `#/tools/${tool.id}`}
-          renderMeta={(tool) => <ToolBadge tool={tool} />}
           emptyTitle="No tools yet."
           emptyBody="The toolbox is waiting for its first record — it should never be empty."
           keyField="id"

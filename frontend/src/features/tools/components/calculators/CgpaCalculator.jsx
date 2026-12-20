@@ -33,7 +33,8 @@ const toNumber = (value) => {
   return Number.isFinite(parsed) ? parsed : 0
 }
 
-function CgpaCalculator() {
+function CgpaCalculator({ toolId }) {
+  const semesterOnly = toolId === 'sgpa-calculator'
   const [rows, setRows] = useState(() => [emptyRow()])
   const [prevCgpa, setPrevCgpa] = useState('')
   const [prevCredits, setPrevCredits] = useState('')
@@ -79,6 +80,7 @@ function CgpaCalculator() {
     <div className="tool-stack">
       <section className="tool-panel">
         <h2 className="tool-panel__title">Subjects this semester</h2>
+        <p className="tool-note">Choose the grade with the point value your college uses. Only graded subjects with positive credits count.</p>
         <div className="gpa-rows" role="table" aria-label="Subject grades">
           <div className="gpa-rows__head" role="row">
             <span role="columnheader">Subject</span>
@@ -136,17 +138,19 @@ function CgpaCalculator() {
         </button>
       </section>
 
-      <section className="tool-panel">
-        <h2 className="tool-panel__title">Plan a target (optional)</h2>
-        <div className="tool-fields tool-fields--grid">
-          <NumberField label="Previous CGPA" value={prevCgpa} onChange={setPrevCgpa} min={0} placeholder="e.g. 8.2" />
-          <NumberField label="Previous credits" value={prevCredits} onChange={setPrevCredits} min={0} placeholder="e.g. 60" />
-          <NumberField label="Target CGPA" value={targetCgpa} onChange={setTargetCgpa} min={0} placeholder="e.g. 8.5" />
-        </div>
-        {!hasPrev && (target > 0 || prevCgpa !== '' || prevCredits !== '') && (
-          <p className="tool-note">Enter both a previous CGPA and its credits to project a new CGPA.</p>
-        )}
-      </section>
+      {!semesterOnly && (
+        <section className="tool-panel">
+          <h2 className="tool-panel__title">Plan a target (optional)</h2>
+          <div className="tool-fields tool-fields--grid">
+            <NumberField label="Previous CGPA" value={prevCgpa} onChange={setPrevCgpa} min={0} placeholder="e.g. 8.2" />
+            <NumberField label="Previous credits" value={prevCredits} onChange={setPrevCredits} min={0} placeholder="e.g. 60" />
+            <NumberField label="Target CGPA" value={targetCgpa} onChange={setTargetCgpa} min={0} placeholder="e.g. 8.5" />
+          </div>
+          {!hasPrev && (target > 0 || prevCgpa !== '' || prevCredits !== '') && (
+            <p className="tool-note">Enter both a previous CGPA and its credits to project a new CGPA.</p>
+          )}
+        </section>
+      )}
 
       {semester.sgpa == null && pendingRows.length === 0 ? (
         <p className="tool-note">Add a subject and pick a grade to see your semester average.</p>

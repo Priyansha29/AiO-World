@@ -8,7 +8,7 @@
  * turned into searchable labels through the shared taxonomy, so a query like
  * "react course" finds a course tagged with the react skill key.
  */
-import { skillAliases, skillLabel, subjectLabel } from '../taxonomy'
+import { skillAliases, skillLabel, subjectLabel } from '../taxonomy.js'
 
 /**
  * The flattened searchable text for one record.

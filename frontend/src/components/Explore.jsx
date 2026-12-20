@@ -6,9 +6,10 @@ const EXPLORE = [
   {
     ...LEARN,
     items: [
-      { label: 'DSA Roadmap', desc: 'A guided path from arrays to graphs', href: '#/learn/library/book/demo-dsa-quick-reference' },
+      { label: 'Student resources', desc: 'Textbooks, scholarships, research and study tools', href: '#/learn/resources' },
+      { label: 'Browse subjects', desc: 'From biology and economics to programming', href: '#/learn/subjects' },
+      { label: 'DSA practice', desc: 'Visualise algorithms and solve problems', href: '#/learn/dsa' },
       { label: 'Web Development', desc: 'From first tag to first deploy', href: '#/learn/library/book/javascript-info' },
-      { label: 'Cybersecurity', desc: 'Think like an attacker, then like a defender', href: '#/learn/library/book/security-engineering' },
     ],
   },
   {
@@ -16,8 +17,8 @@ const EXPLORE = [
     items: [
       { label: 'Company-wise LeetCode', desc: 'Real interview questions across 470 companies', href: '#/career/companies' },
       { label: 'Software Engineer', desc: 'Full-stack from first tag to shipped portfolio', href: '#/career/roadmaps/full-stack' },
-      { label: 'Frontend Developer', desc: 'Interfaces, interactions and a live portfolio', href: '#/career/roadmaps/frontend' },
-      { label: 'AI Engineer', desc: 'Models, pipelines and a demo you can ship', href: '#/career/roadmaps/ai-engineer' },
+      { label: 'Interview practice', desc: 'Rehearse common questions and prepare examples', href: '#/career/interviews' },
+      { label: 'Internships', desc: 'Find industry, policy and research programmes', href: '#/career/internships' },
     ],
   },
   {

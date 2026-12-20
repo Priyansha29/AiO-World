@@ -15,6 +15,7 @@ import './catalog.css'
  *   title: string,
  *   sub?: string,
  *   record: object | null,
+ *   children?: import('react').ReactNode,
  *   facts?: Array<{ label: string, value: string }>,
  *   sections?: Array<{ heading: string, body?: string, items?: Array<string | { label: string, href: string }> }>,
  *   cta?: { label: string, href: string, note?: string },
@@ -29,6 +30,7 @@ export default function CatalogDetail({
   title,
   sub,
   record,
+  children,
   facts = [],
   sections = [],
   cta,
@@ -41,7 +43,7 @@ export default function CatalogDetail({
     return (
       <section className="cat" aria-label={title}>
         <p className="cat__eyebrow">{eyebrow}</p>
-        <h2 className="cat__title">{title}</h2>
+        <h1 className="cat__title">{title}</h1>
         <div className="cat-empty">
           <p className="cat-empty__title">{missingTitle}</p>
           <p className="cat-empty__body">{missingBody}</p>
@@ -68,7 +70,7 @@ export default function CatalogDetail({
       </div>
 
       {eyebrow && <p className="cat__eyebrow">{eyebrow}</p>}
-      <h2 className="cat__title">{title}</h2>
+      <h1 className="cat__title">{title}</h1>
       {sub && <p className="cat__sub">{sub}</p>}
 
       {facts.length > 0 && (
@@ -82,6 +84,7 @@ export default function CatalogDetail({
         </dl>
       )}
 
+      {children}
       {sections.map((section) => (
         <section className="cat-section" key={section.heading}>
           <h3 className="cat-section__heading">{section.heading}</h3>
@@ -92,9 +95,12 @@ export default function CatalogDetail({
                 if (item != null && typeof item === 'object') {
                   const { label, href } = item
                   if (href) {
+                    const external = !href.startsWith('#')
                     return (
                       <li key={href}>
-                        <a className="cat-section__link" href={href} target="_blank" rel="noreferrer">{label ?? href} ↗</a>
+                        <a className="cat-section__link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
+                          {label ?? href} {external ? '↗' : '→'}
+                        </a>
                       </li>
                     )
                   }

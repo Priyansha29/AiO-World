@@ -1,4 +1,4 @@
-# Career Roadmaps (`/career`)
+# Career Roadmaps (`/career/roadmaps`)
 
 A searchable library of student-oriented career roadmaps. Every roadmap takes
 a student from **Learn → Practice → Build → Career** as lightweight stages
@@ -7,8 +7,8 @@ nothing on this page needs a backend.
 
 ## Routes
 
-- `/career` — the landing page: hero, goal cards, search + filters, the grid,
-  coming-soon cards, and the Help-Me-Choose quiz.
+- `/career` links to roadmaps, projects, interviews, opportunities and resume tools.
+- `/career/roadmaps` includes goal cards, search, filters, roadmaps, starter resources and the Help-Me-Choose quiz.
 - `/career/roadmaps/:id` — one roadmap, rendered lane-by-lane with
   clickable progress nodes (e.g. `/career/roadmaps/full-stack`).
 
@@ -18,7 +18,7 @@ nothing on this page needs a backend.
 features/career/
   domain/roadmap-types.js      types + shared constants (PHASES, PROGRESS_STATES)
   data/roadmaps.js             the 15 live roadmap definitions
-  data/catalog.js              categories, filters, goals, coming-soon, helpers
+  data/catalog.js              categories, filters, goals and helpers
   services/progress-store.js   localStorage progress per roadmap/stage/node
   services/chooser.js          deterministic "help me choose" scoring
   components/                  card, renderer, progress bar, search, goals, quiz
@@ -43,8 +43,7 @@ features/career/
    groups, Help-Me-Choose scoring and detail page all read `ROADMAPS`
    automatically.
 
-If a desired path is not ready yet, add it to `COMING_SOON` in
-`catalog.js` instead so students can see it planned.
+Starter lessons reference the shared directory by ID in `pages/CareerPage.jsx`. Add a suitable entry to `features/resources/resources.js` before linking it there.
 
 ## Progress
 

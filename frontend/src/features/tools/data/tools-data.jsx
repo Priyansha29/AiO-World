@@ -87,11 +87,10 @@ export const TOOLS = [
   {
     id: 'sgpa-calculator',
     title: 'SGPA Calculator',
-    description: 'One-semester grade-point average from marks, credits and grading blocks.',
+    description: 'Calculate your credit-weighted semester average using the displayed 10-point scale.',
     category: 'academic',
-    status: 'planned',
+    status: 'live',
     tags: ['sgpa', 'grade', 'semester'],
-    empty: 'This is where a single-semester SGPA calculator will live — enter subject grades and credits and read the semester average. The math is already decided; the form is being built.',
   },
   {
     id: 'relative-grading-calculator',
@@ -119,7 +118,6 @@ export const TOOLS = [
     status: 'live',
     href: '#/career/ats-scanner',
     tags: ['ats', 'resume', 'apply'],
-    empty: 'This is where the ATS check will happen — paste a resume and a job description, and see how it scans. It is an AiO heuristic to guide your editing, never a verdict.',
   },
   {
     id: 'resume-builder',
@@ -211,11 +209,10 @@ export const TOOLS = [
   {
     id: 'data-rate-utilities',
     title: 'Data-rate Utilities',
-    description: 'Convert between bits, bytes and network speeds.',
+    description: 'Convert network speeds between bits and bytes per second, from bps to GB/s.',
     category: 'networking',
-    status: 'planned',
+    status: 'live',
     tags: ['data', 'rate', 'bandwidth', 'conversion'],
-    empty: 'This is where data-rate conversions will live — Mbps, MBps, Gbps and latency shorthand so specs stop being ambiguous. The utilities are coming.',
   },
   {
     id: 'unit-converter',
@@ -246,9 +243,8 @@ export const TOOLS = [
     title: 'Percentage Calculator',
     description: 'Percentage of, percentage change and reverse percentage.',
     category: 'general',
-    status: 'planned',
+    status: 'live',
     tags: ['percentage', 'percent', 'change'],
-    empty: 'This is where the general percentage calculator will live — what X% of Y is, percentage increase and decrease, and finding the base from a percentage. The calculator is coming.',
   },
 ]
 

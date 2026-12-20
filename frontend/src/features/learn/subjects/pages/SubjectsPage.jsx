@@ -4,7 +4,7 @@
  * Reads straight from the shared taxonomy (single source of truth), presented
  * through the generic CatalogExplorer: search across title, description, group
  * and related-skill names, a subject-group chip filter, and a grid grouped
- * under the six group headers. No second subject list exists anywhere; the
+ * under the group headers. No second subject list exists anywhere; the
  * explorer handles the searching, filtering, grouping and empty states.
  */
 import { useEffect } from 'react'
@@ -17,6 +17,7 @@ import {
   SUBJECT_RECORDS,
   subjectGroupLabel,
 } from '../domain/subjects'
+import { forSubject } from '../../../resources/catalog'
 import '../subjects.css'
 
 export default function SubjectsPage() {
@@ -35,9 +36,8 @@ export default function SubjectsPage() {
             Learn by <em>subject.</em>
           </h1>
           <p className="sbj-hero__sub">
-            Every subject in one place — the notes, courses, books, practice,
-            certifications and career roadmaps that belong to it. Pick a group
-            below, or search straight to what you need.
+            Choose a subject to find reading, lessons and practice, or browse the{' '}
+            <a href="#/learn/resources" className="underline">student resource directory</a>.
           </p>
         </header>
 
@@ -53,16 +53,9 @@ export default function SubjectsPage() {
           countLabel="subject"
           searchLabel="Search subjects"
           hrefFor={(subject) => `#/learn/subjects/${subject.id}`}
-          renderMeta={(subject) => {
-            const n = subject.skills.length
-            return n === 0
-              ? null
-              : (
-                  <span className="sbj-meta">
-                    {n} related {n === 1 ? 'skill' : 'skills'}
-                  </span>
-                )
-          }}
+          renderMeta={(subject) => (
+            <span className="sbj-meta">{forSubject(subject.id).length} resources</span>
+          )}
           emptyTitle="No subjects yet."
           emptyBody="The subject catalogue is waiting for its first entry — it should never be empty."
           keyField="id"

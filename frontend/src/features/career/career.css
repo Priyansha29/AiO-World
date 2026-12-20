@@ -365,47 +365,6 @@
   padding: 0.1rem 0.45rem;
 }
 
-/* ── Coming soon ──────────────────────────────────────────────────── */
-
-.career-coming {
-  margin-bottom: 2.5rem;
-}
-
-.career-coming__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.85rem;
-}
-
-.career-coming__card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--surface-2);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 0.75rem;
-  cursor: pointer;
-  color: var(--muted);
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.career-coming__card:hover {
-  border-color: var(--accent);
-  color: var(--ink);
-}
-
-.career-coming__icon {
-  font-size: 1.6rem;
-}
-
-.career-coming__label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-align: center;
-}
-
 /* ── Help me choose ───────────────────────────────────────────────── */
 
 .career-choose {
@@ -530,54 +489,6 @@
   color: var(--faint);
   font-size: 0.8rem;
   margin: 1rem 0 0;
-}
-
-/* ── Modal (coming soon) ──────────────────────────────────────────── */
-
-.career-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  background: rgba(31, 31, 31, 0.45);
-  padding: 1.25rem;
-}
-
-.career-modal__card {
-  background: var(--surface);
-  border-radius: var(--radius-xl);
-  padding: 2rem;
-  max-width: 22rem;
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-}
-
-.career-modal__icon {
-  font-size: 2.2rem;
-}
-
-.career-modal__title {
-  color: var(--ink);
-  font-size: 1.2rem;
-  margin: 0.6rem 0 0.4rem;
-}
-
-.career-modal__sub {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin: 0 0 1.2rem;
-}
-
-.career-modal__close {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: 0;
-  border-radius: var(--radius-full);
-  padding: 0.55rem 1.4rem;
-  font-weight: 700;
-  cursor: pointer;
 }
 
 /* ── Detail page ──────────────────────────────────────────────────── */

@@ -75,8 +75,8 @@ function buildResult(mode, values) {
   }
 }
 
-function MarksPercentageCalculator() {
-  const [mode, setMode] = useState('marks-percentage')
+function MarksPercentageCalculator({ toolId }) {
+  const [mode, setMode] = useState(toolId === 'percentage-calculator' ? 'percent-of-number' : 'marks-percentage')
   const [values, setValues] = useState({})
   const [errors, setErrors] = useState({})
   const [result, setResult] = useState(null)
@@ -90,6 +90,7 @@ function MarksPercentageCalculator() {
   }
 
   const setField = (key, raw) => {
+    setResult(null)
     setValues((current) => ({ ...current, [key]: raw }))
     setErrors((current) => (current[key] ? { ...current, [key]: undefined } : current))
   }

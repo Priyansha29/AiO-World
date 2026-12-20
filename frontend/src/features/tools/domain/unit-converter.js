@@ -163,6 +163,24 @@ export const CATEGORIES = [
     ],
   },
   {
+    key: 'data-rate',
+    label: 'Data rate',
+    note: 'One byte is eight bits. A 100 Mbps connection transfers at most 12.5 MB/s before overhead.',
+    defaultFrom: 'Mbps',
+    defaultTo: 'MBps',
+    defaultValue: '100',
+    units: [
+      linearUnit('bps', 'Bits per second', 'bps', 1),
+      linearUnit('Bps', 'Bytes per second', 'B/s', 8),
+      linearUnit('kbps', 'Kilobits per second', 'kbps', 1e3),
+      linearUnit('kBps', 'Kilobytes per second', 'kB/s', 8e3),
+      linearUnit('Mbps', 'Megabits per second', 'Mbps', 1e6),
+      linearUnit('MBps', 'Megabytes per second', 'MB/s', 8e6),
+      linearUnit('Gbps', 'Gigabits per second', 'Gbps', 1e9),
+      linearUnit('GBps', 'Gigabytes per second', 'GB/s', 8e9),
+    ],
+  },
+  {
     key: 'frequency',
     label: 'Digital Frequency',
     note: null,
@@ -248,6 +266,9 @@ export function convertText(categoryKey, fromId, toId, text) {
     return { ok: false, error: 'Pick a category and two units, then re-enter the value.' }
   }
 
+  if (categoryKey === 'data-rate' && parsed.value < 0) {
+    return { ok: false, error: 'Data rates cannot be negative.' }
+  }
   const base = from.toBase(parsed.value)
   if (!Number.isFinite(base)) {
     return { ok: false, error: 'The result is not a finite number — try a smaller value.' }

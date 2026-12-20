@@ -17,8 +17,8 @@ export default function Hero() {
       links={LINKS}
       navCta={{ label: 'Explore', href: '#explore' }}
       headline="What do you want to do today?"
-      subline="Ambient soundscapes that follow the day — keys by morning, cicadas by night. Learn a skill, build your future, or crunch numbers in focus."
-      primaryCta={{ label: 'Explore the lanes', href: '#explore' }}
+      subline="Find study materials, explore scholarships and prepare for your first job. Put on a soundscape when you need to focus."
+      primaryCta={{ label: 'Student resources', href: '#/learn/resources' }}
       listenLabel="Listen"
       listenOffLabel="Pause sound"
       soundHint="Turn on soundscape"
