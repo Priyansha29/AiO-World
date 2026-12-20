@@ -1,18 +1,22 @@
-/**
- * Platform structure — the Learn and Career sections as data.
- *
- * This file is the single source of truth for both platforms: their section
- * list, hub hero copy, and which sections are already live. Routes are
- * derived from `href`, the shared sub-navigation renders from `sections`,
- * and the hub grids and empty states read from the same records — so adding
- * a section later is a data edit, never a new component.
- *
- * No content is invented here: `status: 'planned'` sections render a
- * professional empty state instead of fake resources.
- */
+import { COLLECTIONS } from '../../features/resources/sections'
 
 /** Small stroke icon set keyed by section. Keep each glyph a simple path. */
 export const SECTION_ICONS = {
+  resources: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15" />
+    </svg>
+  ),
+  scholarships: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M2 8l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 8v8" />
+    </svg>
+  ),
+  research: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+      <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+    </svg>
+  ),
   subjects: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="m12 3 9 5-9 5-9-5 9-5Z" />
@@ -142,204 +146,61 @@ export const SECTION_ICONS = {
   ),
 }
 
-/**
- * The two platform hubs. `title`/`tagline` are hub hero copy; each section
- * carries a card description (`desc`) and, when planned, honest empty-state
- * copy (`empty`) stating what belongs there — nothing else.
- */
+// Each hub and its navigation share a single list. Directory sections reuse
+// the collection labels, while dedicated pages supply their own labels.
+function section(platform, key, desc, label = COLLECTIONS[key]?.label) {
+  return { key, label, desc, href: `/${platform}/${key}` }
+}
+
+const learn = (...args) => section('learn', ...args)
+const career = (...args) => section('career', ...args)
+
 export const PLATFORMS = [
   {
     key: 'learn',
     label: 'Learn',
-    eyebrow: 'Learn',
-    title: 'Learn something today.',
-    tagline:
-      'Subjects, notes, courses, certifications, the AiO book library and a DSA arena — the whole learning side of AiO World, in one place.',
+    title: 'What are you studying?',
+    tagline: 'Find a textbook, practise a problem or keep your revision notes in one place.',
     sections: [
-      {
-        key: 'subjects',
-        label: 'Subjects',
-        href: '/learn/subjects',
-        status: 'live',
-        desc: 'Every subject, grouped and searchable.',
-        empty: '',
-      },
-      {
-        key: 'notes',
-        label: 'Notes',
-        href: '/learn/notes',
-        status: 'planned',
-        desc: 'Personal study notes, saved and searchable.',
-        empty:
-          'This is where your own study notes will be kept — organised, searchable and attached to the subject or book they came from. Nothing has been saved here yet.',
-      },
-      {
-        key: 'courses',
-        label: 'Courses',
-        href: '/learn/courses',
-        status: 'planned',
-        desc: 'Structured online courses to follow from start to finish.',
-        empty:
-          'This is where structured courses will be listed — each one a clear sequence from first lesson to done, with the book library backing it up. Courses are being curated.',
-      },
-      {
-        key: 'certifications',
-        label: 'Certifications',
-        href: '/learn/certifications',
-        status: 'planned',
-        desc: 'Pathways toward certification, with prep targets.',
-        empty:
-          'This is where certification pathways will live — which exams are worth it, what they cover, and a prep plan for each. Nothing has been mapped yet.',
-      },
-      {
-        key: 'library',
-        label: 'Library',
-        href: '/learn/library',
-        status: 'live',
-        desc: 'The AiO book library — browse, search, read and bookmark.',
-        empty: '',
-      },
-      {
-        key: 'dsa',
-        label: 'DSA',
-        href: '/learn/dsa',
-        status: 'planned',
-        desc: 'Data structures and algorithms — practice, patterns and problems.',
-        empty:
-          'This is where the DSA practice arena will live — patterns, problems and the theory you need behind each one. The arena is being built; the books underneath are already in the library.',
-      },
+      learn('resources', 'Search textbooks, exam papers, tools and opportunities. Save useful links for later.', 'Student resources'),
+      learn('subjects', 'Browse material by subject, from biology to programming.', 'Subjects'),
+      learn('notes', 'Write, search and export your own study notes on this device.', 'Notes'),
+      learn('study', 'Find textbooks, virtual labs and past papers for school and university exams.'),
+      learn('courses', 'Choose a course by subject and try the first lesson before committing.'),
+      learn('certifications', 'Compare training options and check any exam fees before you enrol.'),
+      learn('scholarships', 'Find funding in India and abroad. Check eligibility and deadlines with the provider.'),
+      learn('research', 'Find papers, explore datasets and format citations for your next assignment.'),
+      learn('library', 'Read books and keep a personal reading list.', 'Library'),
+      learn('dsa', 'Visualise an algorithm, solve a problem and review its complexity.'),
     ],
   },
   {
     key: 'career',
     label: 'Career',
-    eyebrow: 'Career',
-    title: 'Start where the syllabus ends.',
-    tagline:
-      'Roadmaps, interviews, what companies really hire for, a resume that survives the first scan, portfolio-grade projects and the year-round opportunity feed.',
+    title: 'Plan your next step.',
+    tagline: 'Explore roles, practise for interviews and find opportunities to put your skills to work.',
     sections: [
-      {
-        key: 'roadmaps',
-        label: 'Roadmaps',
-        href: '/career/roadmaps',
-        status: 'live',
-        desc: 'Fifteen career paths and tech tracks, stage by stage.',
-        empty: '',
-      },
-      {
-        key: 'interviews',
-        label: 'Interviews',
-        href: '/career/interviews',
-        status: 'planned',
-        desc: 'Interview prep — questions, patterns and mock rounds.',
-        empty:
-          'This is where interview prep will live — question banks, response patterns and mock rounds to practise before the real thing. Prep is being assembled.',
-      },
-      {
-        key: 'hiring-insights',
-        label: 'Hiring Insights',
-        href: '/career/hiring-insights',
-        status: 'planned',
-        desc: 'What companies actually hire for, by role.',
-        empty:
-          'This is where hiring signals will live — what this year\u2019s role descriptions actually ask for, drawn from verified job data rather than rumour. Insights are being compiled.',
-      },
-      {
-        key: 'companies',
-        label: 'Companies',
-        href: '/career/companies',
-        status: 'live',
-        desc: 'Company-wise LeetCode questions across 470 companies.',
-        empty: '',
-      },
-      {
-        key: 'resume',
-        label: 'Resume',
-        href: '/career/resume',
-        status: 'live',
-        desc: 'Build a resume that survives the first scan.',
-        empty: '',
-      },
-      {
-        key: 'ats-scanner',
-        label: 'ATS Scanner',
-        href: '/career/ats-scanner',
-        status: 'live',
-        desc: 'Check how your resume scores against a job.',
-        empty: '',
-      },
-      {
-        key: 'resume-tips',
-        label: 'Resume Tips',
-        href: '/career/resume-tips',
-        status: 'planned',
-        desc: 'Plain-language fixes that survive the scan.',
-        empty:
-          'This is where resume fixes will live — the specific rewording and structure changes that get a resume through an automated scan. Tips are being written.',
-      },
-      {
-        key: 'resume-rooster',
-        label: 'Resume Rooster',
-        href: '/career/resume-rooster',
-        status: 'live',
-        desc: 'Roast your resume, get useful fixes.',
-        empty: '',
-      },
-      {
-        key: 'projects',
-        label: 'Projects',
-        href: '/career/projects',
-        status: 'planned',
-        desc: 'Portfolio-grade projects with guided specs.',
-        empty:
-          'This is where portfolio-grade projects will live — guided briefs from idea to deployed, sized for a semester. The first briefs are being written.',
-      },
-      {
-        key: 'jobs',
-        label: 'Jobs',
-        href: '/career/jobs',
-        status: 'planned',
-        desc: 'Fresh graduate jobs, verified and searchable.',
-        empty:
-          'This is where fresh-graduate job openings will be listed — every posting verified, tagged by skill and searchable, so a good fit is never buried in a feed. Jobs are being verified.',
-      },
-      {
-        key: 'internships',
-        label: 'Internships',
-        href: '/career/internships',
-        status: 'planned',
-        desc: 'Internship openings, verified by source.',
-        empty:
-          'This is where internship openings will be listed — tracked by source and verified before they reach you, with the skills each one wants. Openings are being collected.',
-      },
-      {
-        key: 'freelance',
-        label: 'Freelance',
-        href: '/career/freelance',
-        status: 'planned',
-        desc: 'Client work you can start as a student.',
-        empty:
-          'This is where student-friendly client work will be gathered — verified gigs, realistic rates and the safety notes that keep you from getting burned. Gigs are being vetted.',
-      },
-      {
-        key: 'events',
-        label: 'Events',
-        href: '/career/events',
-        status: 'planned',
-        desc: 'Hackathons, bootcamps and campus drives.',
-        empty:
-          'This is where events will live — hackathons, bootcamps and campus drives, each with dates and links checked. Events are being watched.',
-      },
+      career('roadmaps', 'Fifteen career paths and tech tracks, stage by stage.', 'Roadmaps'),
+      career('interviews', 'Prepare examples and rehearse common questions for your next interview.'),
+      career('hiring-insights', 'Compare job requirements with your skills and try a sample task.'),
+      career('companies', 'Browse coding practice questions by company.', 'Companies'),
+      career('resume', 'Build a resume and export it as a PDF.', 'Resume'),
+      career('ats-scanner', 'Compare your resume with a job description.', 'ATS Scanner'),
+      career('resume-tips', 'Improve your CV layout and describe your work with specific examples.'),
+      career('resume-rooster', 'Check your resume for weak or unclear bullet points.', 'Resume Rooster'),
+      career('projects', 'Pick a project brief and create a portfolio piece using the linked materials.'),
+      career('jobs', 'Search job boards for current openings and verify the terms with each employer.'),
+      career('internships', 'Explore industry, research and public policy programmes. Check dates at the source.'),
+      career('freelance', 'Estimate a project, define your offer and check platform rules and fees.'),
+      career('events', 'Find competitions, hackathons and workshops on organisers’ calendars.'),
     ],
   },
 ]
 
-/** Resolve a platform + section from a route path, or null when not a section. */
 export function findPlatformSection(route) {
   for (const platform of PLATFORMS) {
-    for (const section of platform.sections) {
-      if (section.href === route) return { platform, section }
-    }
+    const section = platform.sections.find((entry) => entry.href === route)
+    if (section) return { platform, section }
   }
   return null
 }

@@ -1,56 +1,66 @@
-/**
- * Subject detail page — the connection point for one subject.
- *
- * Composes the shared CatalogDetail with data straight from the taxonomy: the
- * subject title, description, subject group, its related skills, and honest
- * empty states for every future resource type (learning resources, practice,
- * books, courses, certifications, career roadmaps). The "Learning resources"
- * section is live: note PDFs from the manifest + public Supabase `Files` bucket
- * (`data/notes.js` → `services/notes.js`) render as open-in-new-tab links;
- * without notes (or without storage configured) the honest empty state stays.
- * No fake resources are ever rendered.
- */
 import { useEffect } from 'react'
 import Navbar from '../../../../components/Navbar'
 import PlatformNav from '../../../../components/platform/PlatformNav'
 import CatalogDetail from '../../../../shared/catalog/CatalogDetail'
 import {
+  LEGACY_LIBRARY_CATEGORIES,
   groupForSubject,
   skillsForSubject,
   SUBJECT_BY_KEY,
 } from '../../../../shared/taxonomy'
 import { SUBJECT_NOTES } from '../data/notes'
 import { getSubjectNotes } from '../services/notes'
+import ResourceGrid from '../../../resources/ResourceGrid'
+import { useBookmarks } from '../../../resources/use-bookmarks'
+import { forSubject } from '../../../resources/catalog'
+import { BOOKS } from '../../library/data/books'
+import { ROADMAPS } from '../../../career/data/roadmaps'
 import '../subjects.css'
 
-/** The resource connection points, each with an honest not-yet-here state. */
-function learningResources(noteFiles) {
-  if (noteFiles.length > 0) {
-    return {
-      heading: 'Learning resources',
-      items: noteFiles.map((file) => ({
-        label: file.name.replace(/\.pdf$/i, ''),
-        href: file.url,
-      })),
-    }
-  }
-  return { heading: 'Learning resources', body: 'No study notes or learning resources have been added for this subject yet.' }
+// Library subjects use broader categories. Only include books with matching
+// primary subjects, plus the language-specific titles collected below.
+const bookSubjects = {
+  'automate-the-boring-stuff': ['python'],
+  'think-python': ['python'],
+  'javascript-info': ['javascript'],
+  'book-of-proof': ['discrete-mathematics'],
+  'deep-learning': ['machine-learning'],
+  'game-programming-patterns': ['cpp', 'oop'],
+  'pro-git': ['software-engineering'],
 }
 
-function resourceSections(skills, noteFiles) {
-  const sections = [
-    learningResources(noteFiles),
-    { heading: 'Practice', body: 'No practice problems have been added for this subject yet.' },
-    { heading: 'Books', body: 'No books have been added for this subject yet.' },
-    { heading: 'Courses', body: 'No courses have been added for this subject yet.' },
-    { heading: 'Certifications', body: 'No certifications have been added for this subject yet.' },
-    { heading: 'Related career roadmaps', body: 'No career roadmaps link to this subject yet.' },
-  ]
-  return skills.length > 0 ? [{ heading: 'Related skills', items: skills }, ...sections] : sections
+const tracks = {
+  'full-stack': ['html', 'css', 'javascript', 'typescript', 'node', 'react', 'dbms'],
+  frontend: ['html', 'css', 'react', 'javascript', 'typescript'],
+  backend: ['backend', 'node', 'dbms', 'computer-networks'],
+  'cpp-systems': ['c', 'cpp', 'operating-systems'],
+  python: ['python'],
+  java: ['java', 'oop'],
+  'ai-engineer': ['ai', 'machine-learning', 'generative-ai'],
+  'data-scientist': ['data-science', 'statistics', 'data-analytics', 'probability', 'linear-algebra'],
+  devops: ['operating-systems', 'software-engineering', 'cloud'],
+  'cloud-engineer': ['cloud', 'computer-networks'],
+  'cybersecurity-engineer': ['cybersecurity', 'network-security', 'web-security', 'digital-forensics', 'ethical-hacking', 'cryptography'],
+  'embedded-systems': ['embedded', 'c'],
+  'ui-ux': ['design'],
+}
+
+function relatedSections(key, skills, files) {
+  const category = LEGACY_LIBRARY_CATEGORIES.find((entry) => entry.sharedKey === key)?.legacyKey
+  const books = BOOKS.filter((book) => book.category === category || bookSubjects[book.id]?.includes(key))
+  const roadmaps = ROADMAPS.filter((roadmap) => tracks[roadmap.id]?.includes(key))
+  return [
+    { heading: 'Class notes', items: files.map((file) => ({ label: file.name.replace(/\.pdf$/i, ''), href: file.url })) },
+    { heading: 'Books', items: books.map((book) => ({ label: book.title, href: `#/learn/library/book/${book.id}` })) },
+    { heading: 'Related roadmaps', items: roadmaps.map((track) => ({ label: track.title, href: `#/career/roadmaps/${track.id}` })) },
+    { heading: 'Related skills', items: skills },
+  ].filter((section) => section.items.length)
 }
 
 export default function SubjectDetailPage({ subjectId }) {
-  const subject = SUBJECT_BY_KEY[subjectId] ?? null
+  const bookmarks = useBookmarks()
+  const subject = Object.hasOwn(SUBJECT_BY_KEY, subjectId) ? SUBJECT_BY_KEY[subjectId] : null
+  const resources = forSubject(subjectId)
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -98,8 +108,17 @@ export default function SubjectDetailPage({ subjectId }) {
           backHref="#/learn/subjects"
           backLabel="All subjects"
           facts={[{ label: 'Subject group', value: group?.label ?? 'Ungrouped' }]}
-          sections={resourceSections(skills, noteFiles)}
-        />
+          sections={relatedSections(subject.key, skills, noteFiles)}
+        >
+          <div className="res-count sbj-links">
+            <h2>Study resources</h2>
+            <a href={`#/learn/notes?subject=${subject.key}`}>Take notes →</a>
+          </div>
+          <ResourceGrid items={resources} bookmarks={bookmarks} />
+          <div className="sbj-links">
+            <a href="#/learn/resources">All student resources →</a>
+          </div>
+        </CatalogDetail>
       </div>
     </main>
   )

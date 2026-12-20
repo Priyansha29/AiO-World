@@ -85,3 +85,16 @@ describe('General - Unit Converter (unit-converter.js)', () => {
     assert.ok(formatQuantity(1e18).includes('E') || formatQuantity(1e18).includes('e'))
   })
 })
+
+describe('Network data rates', () => {
+  it('distinguishes bits, bytes and decimal prefixes', () => {
+    assert.equal(convertText('data-rate', 'Mbps', 'MBps', '100').result, 12.5)
+    assert.equal(convertText('data-rate', 'GBps', 'Mbps', '1').result, 8000)
+    assert.equal(convertText('data-rate', 'Bps', 'bps', '0').result, 0)
+    assert.equal(convertText('data-rate', 'kbps', 'Bps', '1').result, 125)
+  })
+
+  it('rejects negative rates', () => {
+    assert.equal(convertText('data-rate', 'Mbps', 'MBps', '-1').ok, false)
+  })
+})

@@ -1,7 +1,7 @@
 /*
  * Learn + Career platform shell — scoped styles.
  *
- * Shared by the two hubs and every placeholder section. Everything lives
+ * Shared by the two hubs and the section pages. Everything lives
  * under .pf-* and uses only index.css tokens, mirroring the house style of
  * career.css / library.css. The section strip (.pf-nav) is also dropped onto
  * the live content pages so navigation is consistent across the platform.
@@ -35,6 +35,8 @@
 
 .pf-hero__title {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   color: var(--ink);
   margin: 0 0 0.75rem;
@@ -81,22 +83,6 @@
 .pf-nav__item--active {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.pf-nav__live {
-  font-size: 0.62rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: var(--radius-full);
-  padding: 0.1rem 0.45rem;
-}
-
-.pf-nav__item--active .pf-nav__live {
-  background: rgba(255, 255, 255, 0.25);
   color: var(--accent-ink);
 }
 
@@ -174,20 +160,6 @@
 
 .pf-card:hover .pf-card__arrow {
   transform: translateX(3px);
-}
-
-.pf-chip {
-  font-size: 0.62rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-radius: var(--radius-full);
-  padding: 0.12rem 0.45rem;
-}
-
-.pf-chip--live {
-  background: var(--accent);
-  color: var(--accent-ink);
 }
 
 /* ── Empty state ──────────────────────────────────────────────────── */
@@ -278,6 +250,13 @@
   }
 
   .pf-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
     gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .pf-nav__item {
+    flex: none;
   }
 }

@@ -1,6 +1,5 @@
 /**
- * The browsable catalogue: categories, filters, student goals, coming-soon
- * entries, and helpers that read `data/roadmaps.js` into the landing grid.
+ * The browsable catalogue: categories, filters, student goals and helpers that read `data/roadmaps.js` into the landing grid.
  */
 
 import { ROADMAPS } from './roadmaps.js'
@@ -38,18 +37,6 @@ export const GOALS = [
   { key: 'new-technology', emoji: '🚀', title: 'Learn a new tech', blurb: 'Get from first run to shipped.' },
   { key: 'explore-careers', emoji: '🧭', title: 'Explore careers', blurb: 'Compare paths before committing.' },
   { key: 'job-ready', emoji: '💼', title: 'Get job-ready', blurb: 'From roadmap to interviews in one place.' },
-]
-
-// Promo cards that link to a coming-soon modal instead of a live roadmap.
-export const COMING_SOON = [
-  { key: 'android', label: 'Android Development', icon: '🤖' },
-  { key: 'blockchain', label: 'Blockchain', icon: '⛓️' },
-  { key: 'computer-vision', label: 'Computer Vision', icon: '👁️' },
-  { key: 'python-for-beginners', label: 'Python for Beginners', icon: '🐍' },
-  { key: 'django', label: 'Django', icon: '🎸' },
-  { key: 'node', label: 'Node.js', icon: '🟩' },
-  { key: 'react-native', label: 'React Native', icon: '📱' },
-  { key: 'flutter', label: 'Flutter', icon: '🪁' },
 ]
 
 export function getRoadmap(id) {

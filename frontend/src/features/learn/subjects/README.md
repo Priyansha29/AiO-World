@@ -1,23 +1,16 @@
 # Learn · Subjects (`/learn/subjects`)
 
-The Learn index of every subject. Reading straight from the shared taxonomy
-(`src/shared/taxonomy.js`) — the single source of truth for subject IDs, the
-six subject groups, the skill vocabulary (with aliases) and difficulty —
-it renders through the generic catalogue shell (`src/shared/catalog/`). No
-second subject list exists anywhere.
+The index reads subject groups, descriptions and skills from `src/shared/taxonomy.js`. Search results show the number of resources for each subject.
 
 ## Routes
 
-- `/learn/subjects` — the index: hero, search, subject-group filter chips, and
-  a card grid grouped under the six group headers from the taxonomy.
-- `/learn/subjects/:subjectId` — one subject's detail page (e.g.
-  `/learn/subjects/dsa`): title, description, subject group, related skills,
-  live **study notes**, and honest empty states for the remaining resource
-  types (practice, books, courses, certifications, roadmaps).
+- `/learn/subjects` lists subjects grouped by discipline.
+- `/learn/subjects/:subjectId` shows resource cards, related books, roadmaps and any configured class notes. **Take notes** preselects the subject in the personal notebook.
+- `/learn/resources` searches the entire directory and includes bookmarks from subject pages.
 
 ## Study notes (live, from Supabase Storage)
 
-The detail page's "Learning resources" section renders a subject's notes as
+The detail page’s "Class notes" section renders a subject's notes as
 open-in-new-tab PDF links, straight from the public **`Files`** bucket
 (`Subjects/<Subject Name>/`). The bucket is public, so links work with only the
 project URL and no API key or server config.
@@ -29,8 +22,7 @@ project URL and no API key or server config.
 - `services/notes.js` — the only place that knows about Supabase:
   `hasNotesConfigured()`, `getNoteUrl(folder, name)`, `getSubjectNotes(subject)`
   builds public URLs from `VITE_SUPABASE_URL` (see `.env.example`).
-- Without `VITE_SUPABASE_URL`, or with no note listed, the section keeps its
-  honest "no study notes yet" state — no fake or broken links ever render.
+- Without `VITE_SUPABASE_URL`, or with no note listed, the class PDF section is omitted. Directory links and the personal notebook work independently.
 
 ## How it is organised
 
@@ -48,35 +40,14 @@ The index page composes `CatalogExplorer` (search + chips + grouped grid +
 empty states) and the detail page composes `CatalogDetail`. Both components are
 shared foundation code; this module is pure data-derivation and page wiring.
 
-## Cross-linking contract (readiness)
+## Adding subjects and resources
 
-Future modules attach resources to a subject by **subject ID — the `key` in
-`SUBJECT_BY_KEY`** (e.g. `dsa`, `react`, `cybersecurity`). The intended shape
-is a `subjectIds` array on every catalogue record:
-
-```
-course.subjectIds            practice/problem.subjectIds
-book.subjectIds              project.subjectIds
-certification.subjectIds     interviewQuestion.subjectIds
-roadmap.subjectIds
-```
-
-When those modules land, the subject detail page's empty sections become real
-lists without changing its structure — each section already maps to a field
-above (Learning resources, Practice → problems, Books, Courses,
-Certifications, Related career roadmaps). Until then the sections stay honest
-and empty; no fake resources are rendered.
-
-## Adding a subject (or group)
-
-Edit `src/shared/taxonomy.js` only: add a `{ key, label, description }` entry
-to `SUBJECTS` (and its group id to `SUBJECT_GROUPS.subjects` if new). The
-index page, groups, filters and detail pages pick it up automatically.
+Add subjects and their groups to `src/shared/taxonomy.js`. Assign each subject to at least two entries in `features/resources/resources.js` using its stable key. Book categories use the shared legacy mapping. Specific book and roadmap associations live in `SubjectDetailPage.jsx`.
 
 ## Rules
 
 - Subjects, groups and skills come solely from `src/shared/taxonomy.js`.
-- No fake courses/books/problems/certifications — empty states only.
+- Link only to real learning materials. Omit empty sections.
 - The only outside service is Supabase Storage for hosted note PDFs, reached
   exclusively through the `data/notes.js` manifest + `services/notes.js`
   (env var for the URL, no raw URLs or credentials in components). No backend,

@@ -23,13 +23,21 @@ Student life is scattered across LMS portals, PDFs, spreadsheets, and single-pur
 | Lane | Routes | What it handles |
 | :--- | :--- | :--- |
 | **Campus** | `#/setup`, `#/campus` | College selection profile and localized campus updates |
-| **Learn** | `#/learn`, `#/learn/library`, `#/learn/subjects` | Technical book reader (`pdfjs-dist`), personal shelf, and subject notes |
-| **Career** | `#/career/roadmaps`, `/resume`, `/ats-scanner`, `/resume-rooster` | Domain roadmaps, live A4 Resume Builder with PDF export, ATS keyword/heuristic scanner, and honest bullet-point critique |
-| **Tools** | `#/tools`, `#/tools/:id` | 17 pure-domain calculators and developer utilities running offline in the browser |
+| **Learn** | `#/learn/resources`, `#/learn/library`, `#/learn/subjects`, `#/learn/notes` | Searchable student directory, reading shelf, subject guides and personal study notes |
+| **Career** | `#/career`, `#/career/roadmaps`, `#/career/internships`, `#/career/resume` | Roadmaps, project briefs, interview practice, opportunity directories and resume tools |
+| **Tools** | `#/tools`, `#/tools/:id` | Academic, career, networking and developer tools |
 | **Fun & Focus** | `#/fun`, `#/play/guess-who`, `#/focus` | Mood-based discovery catalog, Guess Who mini-game, and ambient day/night focus room (`ElsewhereHero` + Web Audio synthesizer) |
 | **Sidequests** | `#/sidequests` | Curated non-academic reads, hobbies, weekend events, and interest circles |
 
 ---
+
+## Student resources
+
+Open `#/learn/resources` from the homepage. Filter by topic and access type, or search by exam, provider, skill or subject. Titles open the provider in a new tab. Fees, application windows and eligibility are maintained by the providers. Internship, job and event pages link to their catalogues.
+
+Bookmarks and personal notes stay in browser storage under `aioworld.resources.saved` and `aioworld.learn.notes`. Use **Export all (.md)** to keep a copy of your notes. If storage is blocked, a warning explains that changes only last until reload.
+
+To add a destination, edit `frontend/src/features/resources/resources.js`. Keep IDs stable for existing bookmarks. Choose a collection from `sections.js`, use subject keys from `shared/taxonomy.js`, and include a concrete first task. Use an official HTTPS link and check access terms. Tests check catalogue structure and subject coverage without contacting external websites.
 
 ## Toolbox
 
@@ -58,13 +66,14 @@ AiO-World/
 │       ├── features/
 │       │   ├── campus/             # College onboarding & Campus Hub
 │       │   ├── career/             # Roadmaps, Resume Builder, ATS, Rooster
-│       │   ├── learn/              # Library PDF reader & Subjects
+│       │   ├── learn/              # Library, subjects and notes
+│       │   ├── resources/          # Shared student resource directory
 │       │   ├── play/               # Fun catalog, Guess Who, Focus soundscape
 │       │   ├── sidequests/         # Beyond-campus experiences
-│       │   └── tools/              # 17 calculators (pure domain + React UI)
+│       │   └── tools/              # Calculators (pure domain + React UI)
 │       ├── lib/utils.ts
 │       └── router/hash-router.js
-│   └── test/                       # 17 node:test suites (115 tests)
+│   └── test/                       # Domain and catalogue tests
 └── backend/
     └── src/
         ├── app.ts                  # Express 5 + CORS + terminal error handler
@@ -110,7 +119,7 @@ Useful direct routes in development:
 - `#/` — Landing page with `ElsewhereHero` ambient header and platform lanes
 - `#/focus` — Full-screen ambient focus & Web Audio soundscape room
 - `#/demo` — Standalone `ElsewhereHero` component demo
-- `#/tools` — All 17 interactive calculators
+- `#/tools` — Calculators and utilities
 
 ---
 
@@ -119,7 +128,7 @@ Useful direct routes in development:
 Unit tests use Node.js's built-in `node:test` and `node:assert/strict` with zero third-party test runner dependencies.
 
 ```bash
-# Run all 115 domain unit tests (academic, career, networking, developer, general)
+# Run the complete test suite
 npm --prefix frontend test
 
 # Watch mode during development

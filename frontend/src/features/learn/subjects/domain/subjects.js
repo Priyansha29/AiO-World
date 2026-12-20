@@ -13,7 +13,7 @@ import {
   skillsForSubject,
   SUBJECT_GROUPS,
   SUBJECTS,
-} from '../../../../shared/taxonomy'
+} from '../../../../shared/taxonomy.js'
 
 /** Group order for display, straight from the taxonomy (no new grouping). */
 export const SUBJECT_GROUP_ORDER = SUBJECT_GROUPS.map((group) => group.key)

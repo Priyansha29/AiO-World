@@ -11,6 +11,46 @@
  */
 
 export const DEMO_BOOKS = {
+  'dsa-quick-reference': {
+    chapters: [
+      {
+        id: 'arrays',
+        title: 'Arrays and two pointers',
+        body: [
+          'An array stores elements in order. Reading an element by index takes constant time. A search through an unsorted array may have to visit every element.',
+          'Suppose the sorted array is [2, 4, 7, 11] and you need two values that sum to 11. The endpoints give 13. Since 2 is already the smallest possible partner for 11, discard 11. Now 2 + 7 is too small, so discard 2. That leaves 4 + 7, a match.',
+          'Each move shrinks the search area. The scan takes O(n) time and O(1) extra space when the input is already sorted. Try the same walk on [1, 3, 3, 8] with target 6. Why must the two indices be different?',
+        ],
+      },
+      {
+        id: 'hashing',
+        title: 'Hash tables and counting',
+        body: [
+          'A hash table associates a key with a value. To count votes, use each candidate as the key and the number of votes so far as the value.',
+          'For A, B, A, C, B, A the final counts are A = 3, B = 2 and C = 1. With average constant-time updates the count takes O(n) time and O(k) space for k distinct names.',
+          'Practice question. Which name is the first to appear exactly once? Once you have the counts, scan the original sequence again to preserve its order.',
+        ],
+      },
+      {
+        id: 'stack-queue',
+        title: 'Stacks and queues',
+        body: [
+          'A stack returns the most recent item first. Push each opening bracket. At a closing bracket, check that the stack has a matching opening bracket on top before you pop it. A valid expression ends with an empty stack.',
+          'A queue returns the oldest waiting item first. If students A and B join a queue, A leaves and C joins, B is next. Trace the same operations on a stack. Which student would leave first?',
+          'For a bracket checker, test an empty string, an unmatched closing bracket and the sequence ([)]. Each character takes constant time and the stack can hold up to n brackets.',
+        ],
+      },
+      {
+        id: 'graphs',
+        title: 'Graphs and breadth-first search',
+        body: [
+          'Represent each stop as a vertex and each direct connection as an edge. For the fewest hops in an unweighted graph, start a queue with the source and mark it visited.',
+          'Remove the front stop and enqueue each unseen neighbour, marking it immediately. If A connects to B and C, and both connect to D, you visit D only once. Its distance from A is two hops.',
+          'With adjacency lists, traversal takes O(V + E) time for V vertices and E edges. Try adding a disconnected stop. What should the search report if the destination is never visited?',
+        ],
+      },
+    ],
+  },
   'how-to-learn-to-code': {
     chapters: [
       {

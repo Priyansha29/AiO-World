@@ -335,20 +335,19 @@ export const BOOKS = [
 
   {
     id: 'demo-dsa-quick-reference',
-    title: 'Demo: Data Structures Quick Reference',
+    title: 'Data Structures Quick Reference',
     author: 'AiO World',
     description:
-      'A demo PDF record for the library pipeline. The authorized file has not been uploaded yet — the reader explains when it lands.',
+      'A short guide to choosing arrays, hash tables, stacks, queues and graphs with worked examples and practice questions.',
     category: 'dsa',
     subjects: ['computer-science'],
-    tags: ['dsa', 'arrays', 'graphs', 'demo'],
-    format: 'PDF',
+    tags: ['dsa', 'arrays', 'graphs', 'practice'],
+    format: 'Text',
     sourceType: 'hosted',
-    fileType: 'pdf',
-    license: 'Demo — authorized file not uploaded yet',
-    demo: true,
-    addedAt: '2026-09-16',
-    storagePath: 'library/books/data-structures-and-algorithms/dsa-quick-reference.pdf',
+    fileType: 'text',
+    license: 'AiO original',
+    addedAt: '2026-12-20',
+    demoContentRef: 'dsa-quick-reference',
   },
 ]
 

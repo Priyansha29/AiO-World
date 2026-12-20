@@ -9,7 +9,7 @@
  *
  * Two vocabularies, one file:
  *   - SUBJECTS — the flat list of the student-facing areas from the product
- *     brief (the six groups below are containers for presenting them).
+ *     brief (the groups below are containers for presenting them).
  *   - SKILLS — the technical vocabulary catalogs cite (react, git, sql, …),
  *     each mapped onto the subjects it belongs to. Aliases make a "search for
  *     js" later resolve to JavaScript without custom per-query code.
@@ -29,7 +29,7 @@
  * @typedef {{ key: string, label: string, description?: string }} Subject
  */
 
-/** @type {Subject[]} Unique areas (35) from the product brief, in one flat list. */
+/** @type {Subject[]} Student subjects, in one flat list. */
 export const SUBJECTS = [
   // Computer Science
   {
@@ -212,19 +212,24 @@ export const SUBJECTS = [
     label: 'Calculus',
     description: 'Rates of change and optimisation — the floor beneath AI and engineering models.',
   },
+  // Science, humanities and professional studies
+  { key: 'physics', label: 'Physics', description: 'Explore motion, waves and electricity through simulations and worked examples.' },
+  { key: 'chemistry', label: 'Chemistry', description: 'Connect atomic structure and reactions to practical problems.' },
+  { key: 'biology', label: 'Biology & Health Sciences', description: 'Study living systems, anatomy, ecology and evolution.' },
+  { key: 'psychology', label: 'Psychology', description: 'Explore human behaviour and the evidence behind research findings.' },
+  { key: 'economics', label: 'Economics', description: 'Study markets, policy and inequality using real data.' },
+  { key: 'law', label: 'Law', description: 'Read Indian legislation and explore public policy.' },
+  { key: 'history', label: 'History & Art', description: 'Interpret documents, art and other primary sources in their historical context.' },
+  { key: 'english', label: 'English & Literature', description: 'Build language skills and read fiction, poetry and essays.' },
+  { key: 'writing', label: 'Academic Writing', description: 'Find research papers, evaluate sources and cite them in assignments.' },
+  { key: 'business', label: 'Business & Commerce', description: 'Practise accounting, management, marketing and entrepreneurship.' },
+  { key: 'design', label: 'Design', description: 'Explore visual design and turn creative briefs into portfolio projects.' },
+  { key: 'embedded', label: 'Electronics & Embedded', description: 'Explore circuits, systems programming and engineering labs.' },
+  { key: 'cloud', label: 'Cloud & DevOps', description: 'Learn developer workflows and explore cloud credentials.' },
 ]
 
-/**
- * Established AiO domains that sit outside the six subject groups but recur
- * across the campus models (cloud, embedded, design, business, career). Kept
- * separate from SUBJECTS so the Subjects section stays true to the brief while
- * legacy catalogues still map onto a real shared key.
- */
+/** Shared keys used by other catalogues, outside the subject index. */
 export const EXTRA_SUBJECTS = [
-  { key: 'cloud', label: 'Cloud & DevOps' },
-  { key: 'embedded', label: 'Electronics & Embedded' },
-  { key: 'design', label: 'Design' },
-  { key: 'business', label: 'Business & Entrepreneurship' },
   { key: 'career', label: 'Career & Interviews' },
 ]
 
@@ -235,6 +240,21 @@ export const SUBJECT_BY_KEY = Object.fromEntries(
 
 /** @type {{ key: string, label: string, subjects: string[] }[]} */
 export const SUBJECT_GROUPS = [
+  {
+    key: 'science',
+    label: 'Natural Sciences',
+    subjects: ['physics', 'chemistry', 'biology'],
+  },
+  {
+    key: 'humanities',
+    label: 'Arts & Social Sciences',
+    subjects: ['history', 'english', 'writing', 'psychology', 'law', 'economics'],
+  },
+  {
+    key: 'professional',
+    label: 'Business, Design & Engineering',
+    subjects: ['business', 'design', 'embedded', 'cloud'],
+  },
   {
     key: 'computer-science',
     label: 'Computer Science',

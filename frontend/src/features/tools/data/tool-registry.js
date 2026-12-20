@@ -17,6 +17,9 @@ import UnitConverter from '../components/calculators/UnitConverter'
 import UrlEncoderDecoder from '../components/calculators/UrlEncoderDecoder'
 
 export const TOOL_COMPONENTS = {
+  'sgpa-calculator': CgpaCalculator,
+  'percentage-calculator': MarksPercentageCalculator,
+  'data-rate-utilities': UnitConverter,
   'cgpa-calculator': CgpaCalculator,
   'attendance-calculator': AttendanceCalculator,
   'marks-percentage-calculator': MarksPercentageCalculator,

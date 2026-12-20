@@ -6,7 +6,7 @@
  *   2. "Why are you here?" goal cards
  *   3. Search + filter chips
  *   4. Roadmap grid — grouped by category when browsing, flat when searching
- *   5. Coming-soon cards
+ *   5. Starter resources
  *   6. Help Me Choose quiz
  *
  * All state (query, filter, active goal) lives here so the grid is a pure
@@ -19,11 +19,17 @@ import CareerGoals from '../components/CareerGoals'
 import CareerSearch from '../components/CareerSearch'
 import RoadmapCard from '../components/RoadmapCard'
 import HelpMeChoose from '../components/HelpMeChoose'
-import { CATEGORIES, COMING_SOON, filterRoadmaps, getCategoryEntries } from '../data/catalog'
+import { CATEGORIES, filterRoadmaps, getCategoryEntries } from '../data/catalog'
 import { roadmapSearchText } from '../domain/roadmap-types'
 import { getStageProgress } from '../services/progress-store'
 import { suggestRoadmap } from '../services/chooser'
+import { CATALOG } from '../../resources/catalog'
+import ResourceGrid from '../../resources/ResourceGrid'
+import { useBookmarks } from '../../resources/use-bookmarks'
 import '../career.css'
+
+const starters = ['android', 'blockchain', 'vision', 'python', 'django', 'node', 'react-native', 'flutter']
+const starterResources = CATALOG.filter((entry) => starters.includes(entry.id))
 
 function roadmapTotal(roadmap) {
   return roadmap.stages.reduce((sum, stage) => sum + stage.nodes.length, 0)
@@ -40,7 +46,7 @@ export default function CareerPage() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [activeGoal, setActiveGoal] = useState(null)
-  const [showComingSoon, setShowComingSoon] = useState(null)
+  const bookmarks = useBookmarks()
   const [answers, setAnswers] = useState({})
 
   useEffect(() => {
@@ -105,8 +111,7 @@ export default function CareerPage() {
             Your first job <em>is</em> a project.
           </h1>
           <p className="career-hero__sub">
-            {CATEGORIES.length} career paths and tech tracks built for students,
-            each one taking you from «learn» to «internship-ready» in lightweight stages.
+            Explore {filterRoadmaps().length} roadmaps and track each skill as you practise.
           </p>
         </header>
 
@@ -143,23 +148,13 @@ export default function CareerPage() {
           </section>
         )}
 
-        {/* 5 ── Coming soon ──────────────────────────────────────────────── */}
-        <section className="career-coming" aria-label="Coming soon">
-          <h2 className="career-group__title">Coming soon</h2>
-          <div className="career-coming__grid">
-            {COMING_SOON.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className="career-coming__card"
-                onClick={() => setShowComingSoon(item)}
-              >
-                <span className="career-coming__icon" aria-hidden>{item.icon}</span>
-                <span className="career-coming__label">{item.label}</span>
-              </button>
-            ))}
-          </div>
-        </section>
+        {!query.trim() && filter === 'all' && (
+          <section className="career-group" aria-label="More ways to learn">
+            <h2 className="career-group__title">More ways to learn</h2>
+            <p className="career-group__blurb">Try an introductory lesson before choosing a path.</p>
+            <ResourceGrid items={starterResources} bookmarks={bookmarks} />
+          </section>
+        )}
 
         {/* 6 ── Help me choose ───────────────────────────────────────────── */}
         <HelpMeChoose
@@ -169,24 +164,6 @@ export default function CareerPage() {
           suggestedIds={choose.ids}
         />
       </div>
-
-      {showComingSoon && (
-        <div className="career-modal" role="dialog" aria-modal="true" onClick={(event) => {
-          if (event.target === event.currentTarget) setShowComingSoon(null)
-        }}>
-          <div className="career-modal__card">
-            <span className="career-modal__icon" aria-hidden>{showComingSoon.icon}</span>
-            <h3 className="career-modal__title">{showComingSoon.label} is coming soon</h3>
-            <p className="career-modal__sub">
-              This roadmap is being written right now. Pick a similar live path to
-              get rolling in the meantime.
-            </p>
-            <button type="button" className="career-modal__close" onClick={() => setShowComingSoon(null)}>
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
     </main>
   )
 }
