@@ -146,6 +146,9 @@ export const SECTION_ICONS = {
   ),
 }
 
+SECTION_ICONS.playlists = SECTION_ICONS.courses
+SECTION_ICONS.certificates = SECTION_ICONS.certifications
+
 // Each hub and its navigation share a single list. Directory sections reuse
 // the collection labels, while dedicated pages supply their own labels.
 function section(platform, key, desc, label = COLLECTIONS[key]?.label) {
@@ -163,11 +166,13 @@ export const PLATFORMS = [
     tagline: 'Find a textbook, practise a problem or keep your revision notes in one place.',
     sections: [
       learn('resources', 'Search textbooks, exam papers, tools and opportunities. Save useful links for later.', 'Student resources'),
-      learn('subjects', 'Browse material by subject, from biology to programming.', 'Subjects'),
+      learn('subjects', 'Revise a concept, try a self-check and download the notes for each subject.', 'Subject notes'),
+      learn('playlists', 'Choose a video series by subject and language. Open the full playlist on YouTube.'),
+      learn('certificates', 'Earn a free course certificate by completing the provider’s requirements. Paid verification may be optional.', 'Free certificates'),
       learn('notes', 'Write, search and export your own study notes on this device.', 'Notes'),
       learn('study', 'Find textbooks, virtual labs and past papers for school and university exams.'),
       learn('courses', 'Choose a course by subject and try the first lesson before committing.'),
-      learn('certifications', 'Compare training options and check any exam fees before you enrol.'),
+      learn('certifications', 'Compare professional credentials and exam fees before you enrol.', 'Other credentials'),
       learn('scholarships', 'Find funding in India and abroad. Check eligibility and deadlines with the provider.'),
       learn('research', 'Find papers, explore datasets and format citations for your next assignment.'),
       learn('library', 'Read books and keep a personal reading list.', 'Library'),

@@ -274,7 +274,7 @@ export const RESOURCES = [
     tags: 'languages humanities arts social sciences beginner',
   },
   {
-    id: 'cs50', collection: 'courses', access: 'Free',
+    id: 'cs50', collection: 'courses', access: 'Free certificate',
     title: 'CS50x', provider: 'Harvard University',
     url: 'https://cs50.harvard.edu/x/',
     description: 'Try the Scratch assignment first, then work through C, Python and SQL with the weekly problem sets.',
@@ -330,7 +330,7 @@ export const RESOURCES = [
     tags: 'ux project management marketing certificates',
   },
   {
-    id: 'python', collection: 'courses', access: 'Free',
+    id: 'python', collection: 'courses', access: 'Free certificate',
     title: 'Introduction to Python', provider: 'Harvard · CS50P',
     url: 'https://cs50.harvard.edu/python/',
     description: 'Learn one topic at a time, from functions to file handling. Attempt the matching exercise before moving on.',
@@ -338,7 +338,7 @@ export const RESOURCES = [
     tags: 'python for beginners programming',
   },
   {
-    id: 'sql', collection: 'courses', access: 'Free',
+    id: 'sql', collection: 'courses', access: 'Free certificate',
     title: 'Introduction to databases with SQL', provider: 'Harvard · CS50 SQL',
     url: 'https://cs50.harvard.edu/sql/',
     description: 'Query a dataset, connect tables with joins and design a schema of your own.',
@@ -434,7 +434,7 @@ export const RESOURCES = [
     tags: 'ts js programming',
   },
   {
-    id: 'fullstack', collection: 'courses', access: 'Free',
+    id: 'fullstack', collection: 'courses', access: 'Free certificate',
     title: 'Full Stack Open', provider: 'University of Helsinki',
     url: 'https://fullstackopen.com/en/',
     description: 'Build a React interface, connect it to a Node API and write tests as you complete each part.',
@@ -562,11 +562,11 @@ export const RESOURCES = [
     tags: 'computer vision deep learning',
   },
   {
-    id: 'security', collection: 'courses', access: 'Free',
+    id: 'security', collection: 'courses', access: 'Free certificate',
     title: 'Introduction to Cybersecurity', provider: 'Harvard · CS50',
     url: 'https://cs50.harvard.edu/cybersecurity/',
     description: 'Review account security, privacy and safe development. Write down three ways to protect a student app.',
-    subjects: ['cybersecurity', 'ethical-hacking', 'network-security'],
+    subjects: ['cybersecurity', 'ethical-hacking', 'network-security', 'cryptography', 'web-security'],
     tags: 'security fundamentals defence privacy',
   },
   {

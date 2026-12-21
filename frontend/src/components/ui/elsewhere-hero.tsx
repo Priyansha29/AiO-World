@@ -590,5 +590,5 @@ const css = `
 @keyframes ew-pulse{0%,100%{opacity:.45}50%{opacity:.9}}
 .ew-nav a:focus-visible,.ew-pill:focus-visible{outline:2px solid #f5f3ec;outline-offset:3px}
 @media (max-width:720px){.ew-links{display:none}.ew-hint{display:none}}
-@media (prefers-reduced-motion:reduce){.ew-hint{animation:none}.ew-link::after,.ew-pill{transition:none}}
+@media (prefers-reduced-motion:reduce){.ew-copy > *{transition:none!important;opacity:1!important;transform:none!important}.ew-hint{animation:none}.ew-link::after,.ew-pill{transition:none}}
 `

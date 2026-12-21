@@ -87,3 +87,43 @@ test('the old DSA library link resolves to readable chapters without a storage b
   assert.ok(chapters.length >= 4)
   assert.ok(chapters.every((chapter) => chapter.body.length > 0))
 })
+
+test('all listed subjects have an original guide, downloadable answers and a playlist or course', async () => {
+  const { GUIDES } = await import('../../src/features/learn/subjects/data/guides.js')
+  const { studySheet } = await import('../../src/features/learn/subjects/study-sheet.js')
+  assert.equal(Object.keys(GUIDES).length, SUBJECTS.length)
+  for (const subject of SUBJECTS) {
+    const guide = GUIDES[subject.key]
+    const resources = forSubject(subject.key)
+    assert.ok(resources.some(r => ['courses', 'playlists'].includes(r.collection)), subject.key)
+    const sheet = studySheet(subject, resources)
+    for (const field of ['concept', 'example', 'question', 'answer']) {
+      assert.ok(guide[field].length > 20 && sheet.includes(guide[field]), subject.key + ' ' + field)
+    }
+    assert.ok(sheet.includes(resources[0].url))
+  }
+})
+
+test('certificate shelf excludes paid exams and supports search, subject filters and bookmarks', async () => {
+  const { resourcesForSection } = await import('../../src/features/resources/catalog.js')
+  const items = resourcesForSection('certificates')
+  assert.ok(items.length >= 16)
+  assert.ok(items.every(entry => entry.access === 'Free certificate'))
+  assert.ok(!items.some(entry => ['coursera', 'nptel', 'mslearn'].includes(entry.id)))
+  const subset = selectResources(items, { query: 'free certificates', subject: 'python', saved: ['sql', 'python'] })
+  assert.deepEqual(subset.map(r => r.id), ['python'])
+})
+
+test('video shelf only contains direct playlists with language and subject metadata', async () => {
+  const { resourcesForSection, guideForQuery } = await import('../../src/features/resources/catalog.js')
+  const videos = resourcesForSection('playlists')
+  assert.ok(videos.length >= 41)
+  for (const video of videos) {
+    assert.match(video.url, /^https:\/\/www\.youtube\.com\/playlist\?list=PL[\w-]+$/)
+    assert.ok(video.subjects.length && ['English', 'Hindi'].includes(video.language))
+  }
+  assert.equal(selectResources(videos, { subject: 'dbms', language: 'Hindi' })[0].id, 'gs-dbms')
+  assert.equal(guideForQuery('CN notes').key, 'computer-networks')
+  assert.equal(guideForQuery('revision notes for DAA').key, 'dsa')
+  assert.equal(guideForQuery('C++ PDF').key, 'cpp')
+})

@@ -184,3 +184,50 @@
   .res-page .pf-shell { padding: 1.2rem 1rem 3rem; }
   .res-card { padding: 1rem; }
 }
+
+.res-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin: 0 0 1.4rem; }
+.res-jumps a, .res-guide-link { color: var(--peach); font-size: .94rem; font-weight: 600; }
+.res-jumps a:hover, .res-guide-link:hover { text-decoration: underline; }
+.res-guide-link { display: inline-block; margin-top: 1.25rem; }
+.res-terms { padding: 1rem 1.25rem; background: var(--surface); border-left: 3px solid #b5d99e; margin-bottom: 1.5rem; }
+.res-terms strong, .res-card[data-certificate=true] .res-card__bottom span:last-child { color: #b5d99e; }
+.res-terms p { max-width: 92ch; color: var(--ink-soft); font-size: .92rem; margin-top: .4rem; }
+.res-card[data-topic="YouTube"] { --tone: #ffa38f; }
+.res-filters select { max-width: min(100%, 13rem); text-overflow: ellipsis; }
+.res-filters .res-search { min-width: min(100%, 16rem); }
+@media (max-width: 710px) {
+  .res-filters select { flex: 1 1 40%; max-width: 100%; }
+  .res-filters .res-saved { flex: 1 1 auto; }
+  .res-jumps { gap: .6rem 1rem; }
+  .res-jumps a { font-size: .86rem; }
+}
+
+.study-break {
+  margin: 1.5rem 0;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--peach-border);
+  background: radial-gradient(ellipse at 0 0, #493421, #201e17 65%);
+}
+.study-break > div { flex: 1 1 16rem; }
+.study-break h2 { margin: .4rem 0; max-width: 38ch; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.28; }
+.study-break h2 span { font-variant-numeric: tabular-nums; color: var(--peach); margin-left: .5rem; }
+.study-break p { max-width: 62ch; color: var(--ink-soft); }
+.study-break button, .study-break a { margin: 1rem .55rem 0 0; display: inline-block; }
+.study-break button { border-radius: 2rem; padding: .65rem 1rem; background: var(--peach); color: var(--bg); }
+.study-break strong, .study-break a, .tea-cup { color: var(--peach); }
+.tea-cup { width: 6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .steam { animation: tea-steam 2s infinite ease-out; }
+  .steam:nth-child(2) { animation-delay: -.8s; }
+  .steam:nth-child(3) { animation-delay: -.4s; }
+}
+@keyframes tea-steam {
+  0% { opacity: 0; transform: translateY(8px); }
+  35% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}

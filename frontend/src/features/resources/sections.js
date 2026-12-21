@@ -1,6 +1,7 @@
 // Directory topics group related collections. Section keys also drive hub routes.
 export const COLLECTIONS = {
   study: { label: 'Study & exams', topic: 'Study & exams' },
+  playlists: { label: 'YouTube playlists', topic: 'YouTube' },
   courses: { label: 'Courses', topic: 'Courses' },
   certifications: { label: 'Certifications', topic: 'Courses' },
   research: { label: 'Research & writing', topic: 'Research' },
