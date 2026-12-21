@@ -1,17 +1,4 @@
-/**
- * Sidequests API client.
- *
- * Real HTTP against the real backend — `GET /api/sidequests/…` — which the Vite
- * dev server proxies to Express on port 5000. This is the opposite of the
- * Campus feature, which resolves from a bundled dataset; the product spec asks
- * for a genuine API, and a feature whose data lives in a component is not one.
- *
- * Because the backend must be running, every function fails loudly and with a
- * readable message rather than silently degrading to seed data. A section that
- * cannot load shows "Something got lost somewhere." with a working retry — which
- * is the honest behaviour when a service is down.
- */
-import { getSelectedCollege } from '../../campus/services/profile-store'
+/** Anonymous Sidequests requests go through the same-origin API proxy. */
 import { getUserId } from './sidequests-store'
 
 /** How long any single request may take before it is treated as failed. */
@@ -33,26 +20,7 @@ export class SidequestsError extends Error {
   }
 }
 
-/**
- * Headers every request carries.
- *
- * `x-aioworld-user` is the anonymous device id; `x-aioworld-college` is the
- * campus the student already chose, read from the Campus profile store. The
- * college travels as a header rather than a query parameter so a stale shared
- * link cannot pin somebody else's campus into a request.
- */
-function headers(collegeId) {
-  const base = { 'x-aioworld-user': getUserId() }
-  // An explicit college wins; otherwise the one already chosen in Campus. Passing
-  // it in keeps the caller's dependency real — the overview refetches when the
-  // campus changes because the request genuinely changes, not because a hook
-  // re-runs.
-  const id = collegeId ?? getSelectedCollege()?.id
-  if (id) base['x-aioworld-college'] = id
-  return base
-}
-
-async function request(path, { method = 'GET', body, collegeId, signal } = {}) {
+async function request(path, { method = 'GET', body, signal } = {}) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
 
@@ -65,7 +33,7 @@ async function request(path, { method = 'GET', body, collegeId, signal } = {}) {
     const response = await fetch(`${BASE}${path}`, {
       method,
       headers: {
-        ...headers(collegeId),
+        'x-aioworld-user': getUserId(),
         ...(body ? { 'Content-Type': 'application/json' } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
@@ -134,12 +102,12 @@ function qs(params) {
  * counts. Roughly a fifth of the catalogue — the rest of the page loads its
  * own section when that section is reached.
  */
-export function fetchOverview({ collegeId, signal } = {}) {
-  return request('/overview', { collegeId, signal })
+export function fetchOverview({ signal } = {}) {
+  return request('/overview', { signal })
 }
 
-export function fetchForYou({ limit, collegeId, signal } = {}) {
-  return request(`/for-you${qs({ limit })}`, { collegeId, signal })
+export function fetchForYou({ limit, signal } = {}) {
+  return request(`/for-you${qs({ limit })}`, { signal })
 }
 
 /**
@@ -150,12 +118,12 @@ export function fetchForYou({ limit, collegeId, signal } = {}) {
  * spend a turn — which means without this the first press of "Give me another"
  * can legitimately return the same card. It is asking for another one.
  */
-export function fetchDiscover({ exclude, collegeId, signal } = {}) {
-  return request(`/discover${qs({ exclude })}`, { collegeId, signal })
+export function fetchDiscover({ exclude, signal } = {}) {
+  return request(`/discover${qs({ exclude })}`, { signal })
 }
 
-export function fetchWeekly({ collegeId, signal } = {}) {
-  return request('/weekly', { collegeId, signal })
+export function fetchWeekly({ signal } = {}) {
+  return request('/weekly', { signal })
 }
 
 export function fetchEvents({
@@ -164,7 +132,6 @@ export function fetchEvents({
   free,
   weekend,
   within,
-  collegeId,
   signal,
 } = {}) {
   return request(
@@ -175,20 +142,20 @@ export function fetchEvents({
       weekend: weekend ? 'true' : undefined,
       within,
     })}`,
-    { collegeId, signal },
+    { signal },
   )
 }
 
-export function fetchCircles({ interest, collegeId, signal } = {}) {
-  return request(`/circles${qs({ interest })}`, { collegeId, signal })
+export function fetchCircles({ interest, signal } = {}) {
+  return request(`/circles${qs({ interest })}`, { signal })
 }
 
-export function fetchPeople({ collegeId, signal } = {}) {
-  return request('/people', { collegeId, signal })
+export function fetchPeople({ signal } = {}) {
+  return request('/people', { signal })
 }
 
-export function fetchSaved({ collegeId, signal } = {}) {
-  return request('/saved', { collegeId, signal })
+export function fetchSaved({ signal } = {}) {
+  return request('/saved', { signal })
 }
 
 export function fetchInterestDetail(slug, { signal } = {}) {

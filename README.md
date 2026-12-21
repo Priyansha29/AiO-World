@@ -22,7 +22,6 @@ Student life is scattered across LMS portals, PDFs, spreadsheets, and single-pur
 
 | Lane | Routes | What it handles |
 | :--- | :--- | :--- |
-| **Campus** | `#/setup`, `#/campus` | College selection profile and localized campus updates |
 | **Learn** | `#/learn/resources`, `#/learn/library`, `#/learn/subjects`, `#/learn/notes` | Searchable student directory, reading shelf, subject guides and personal study notes |
 | **Career** | `#/career`, `#/career/roadmaps`, `#/career/internships`, `#/career/resume` | Roadmaps, project briefs, interview practice, opportunity directories and resume tools |
 | **Tools** | `#/tools`, `#/tools/:id` | Academic, career, networking and developer tools |
@@ -33,11 +32,15 @@ Student life is scattered across LMS portals, PDFs, spreadsheets, and single-pur
 
 ## Student resources
 
-Open `#/learn/resources` from the homepage. Filter by topic and access type, or search by exam, provider, skill or subject. Titles open the provider in a new tab. Fees, application windows and eligibility are maintained by the providers. Internship, job and event pages link to their catalogues.
+Open [Student resources](https://aio-world.vercel.app/#/learn/resources) from the homepage. Filter by topic and access type, or search by exam, provider, skill or subject. Titles open the provider in a new tab. Fees, application windows and eligibility are maintained by the providers. Internship, job and event pages link to their catalogues.
+
+[Subject notes](https://aio-world.vercel.app/#/learn/subjects) include a worked example and a question with a hidden answer. Use **Download .md** for notes with links or **Print or save as PDF** for the revision sheet. Old college setup links now open Subjects. The frontend no longer reads a college profile or sends a college header. The backend college endpoints remain available for compatibility.
+
+[YouTube playlists](https://aio-world.vercel.app/#/learn/playlists) can be filtered by language and subject. [Free certificates](https://aio-world.vercel.app/#/learn/certificates) only lists resources marked `Free certificate`. An optional paid verification or university credit is separate. Check the provider’s current rules before adding or changing this label.
 
 Bookmarks and personal notes stay in browser storage under `aioworld.resources.saved` and `aioworld.learn.notes`. Use **Export all (.md)** to keep a copy of your notes. If storage is blocked, a warning explains that changes only last until reload.
 
-To add a destination, edit `frontend/src/features/resources/resources.js`. Keep IDs stable for existing bookmarks. Choose a collection from `sections.js`, use subject keys from `shared/taxonomy.js`, and include a concrete first task. Use an official HTTPS link and check access terms. Tests check catalogue structure and subject coverage without contacting external websites.
+Edit the directory in `frontend/src/features/resources/`. The original catalogue is in `resources.js`, extra courses and readings are in `supplements.js`, and video series are in `playlists.js`. Revision sheets live in `frontend/src/features/learn/subjects/data/guides.js`. Keep IDs stable for existing bookmarks. Choose a collection from `sections.js`, use subject keys from `shared/taxonomy.js`, and include a concrete first task. Use an official HTTPS link and check access terms. Tests check catalogue structure and subject coverage without contacting external websites.
 
 ## Toolbox
 
@@ -64,12 +67,11 @@ AiO-World/
 │       │   ├── Navbar.jsx / Explore.jsx / Footer.jsx
 │       │   └── platform/           # Shared lane shell & catalog explorer
 │       ├── features/
-│       │   ├── campus/             # College onboarding & Campus Hub
 │       │   ├── career/             # Roadmaps, Resume Builder, ATS, Rooster
 │       │   ├── learn/              # Library, subjects and notes
 │       │   ├── resources/          # Shared student resource directory
 │       │   ├── play/               # Fun catalog, Guess Who, Focus soundscape
-│       │   ├── sidequests/         # Beyond-campus experiences
+│       │   ├── sidequests/         # Interests, activities and saved picks
 │       │   └── tools/              # Calculators (pure domain + React UI)
 │       ├── lib/utils.ts
 │       └── router/hash-router.js
@@ -129,7 +131,7 @@ The [student site](https://aio-world.vercel.app/) uses the `frontend` project ro
 
 After deploying, check [health through the frontend](https://aio-world.vercel.app/api/health), [Sidequests](https://aio-world.vercel.app/#/sidequests) and the [currency converter](https://aio-world.vercel.app/#/tools/currency-converter). The health URL should return JSON. Check both resume tools by opening each route directly and choosing a text PDF. The PDF reader and worker load in the browser when a file is selected.
 
-Campus notices and Sidequests events are examples. The Sidequests repository stores selections in server memory, so a restart or another server instance can lose them. The student directory bookmarks and study notes use separate local browser storage.
+Sidequests events and circles are examples. The Sidequests repository stores selections in server memory, so a restart or another server instance can lose them. The student directory bookmarks and study notes use separate local browser storage.
 
 ## Verification
 

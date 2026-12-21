@@ -1,26 +1,17 @@
 import { useEffect, useState } from 'react'
 import './Navbar.css'
-import { getSelectedCollege } from '../features/campus/services/profile-store'
 
-const LINKS = [
+const links = [
+  { label: 'Subjects', href: '#/learn/subjects' },
   { label: 'Learn', href: '#/learn' },
   { label: 'Career', href: '#/career' },
   { label: 'Fun', href: '#/fun' },
   { label: 'Tools', href: '#/tools' },
+  { label: 'Sidequests', href: '#/sidequests' },
 ]
 
 function Navbar() {
   const [open, setOpen] = useState(false)
-
-  // Campus Hub entry — points at setup until a college is chosen.
-  // Sidequests gets its own entry because it is a full section, not an anchor,
-  // and it sits last: it is the one link here that leaves the syllabus
-  // entirely, so it reads as a destination rather than as another tab.
-  const links = [
-    { label: 'Campus', href: getSelectedCollege() ? '#/campus' : '#/setup' },
-    ...LINKS,
-    { label: 'Sidequests', href: '#/sidequests' },
-  ]
 
   useEffect(() => {
     if (!open) return
@@ -50,8 +41,8 @@ function Navbar() {
         <a className="navbar__login" href="#/focus">
           Soundscape
         </a>
-        <a className="navbar__cta" href={getSelectedCollege() ? '#/tools' : '#/setup'}>
-          Get started
+        <a className="navbar__cta" href="#/learn/resources">
+          Resources
         </a>
         <button
           type="button"
@@ -81,10 +72,10 @@ function Navbar() {
         </a>
         <a
           className="navbar__mobile-cta"
-          href={getSelectedCollege() ? '#/tools' : '#/setup'}
+          href="#/learn/resources"
           onClick={() => setOpen(false)}
         >
-          Get started
+          Resources
         </a>
       </nav>
     </header>

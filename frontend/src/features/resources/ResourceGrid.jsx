@@ -1,7 +1,7 @@
 import { SECTION_ICONS } from '../../components/platform/platform-data'
 import './resources.css'
 
-const icons = { study: 'library', tools: 'subjects', tech: 'dsa' }
+const icons = { playlists: 'courses', study: 'library', tools: 'subjects', tech: 'dsa' }
 
 export function BookmarkIcon({ filled }) {
   return (
@@ -20,7 +20,7 @@ export default function ResourceGrid({ items, bookmarks }) {
         {items.map((item) => {
           const marked = saved.includes(item.id)
           return (
-            <li className="res-card" data-topic={item.topic} key={item.id}>
+            <li className="res-card" data-certificate={item.access === 'Free certificate'} data-topic={item.topic} key={item.id}>
               <div className="res-card__top">
                 <span className="res-card__icon" aria-hidden>{SECTION_ICONS[icons[item.collection] ?? item.collection]}</span>
                 <span className="res-card__provider">{item.provider}</span>
@@ -40,7 +40,7 @@ export default function ResourceGrid({ items, bookmarks }) {
               </h3>
               <p>{item.description}</p>
               <div className="res-card__bottom">
-                <span>{item.label}</span>
+                <span>{item.language ? 'YouTube · ' + item.language : item.label}</span>
                 <span>{item.access}</span>
               </div>
             </li>

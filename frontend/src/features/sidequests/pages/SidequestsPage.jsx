@@ -42,7 +42,6 @@ import {
   useSidequestsOverview,
   useWeekly,
 } from '../services/use-sidequests'
-import { getSelectedCollege } from '../../campus/services/profile-store'
 import '../sidequests.css'
 
 /** A short heading used by several sections; kept here so the page reads as one plan. */
@@ -64,13 +63,13 @@ const copy = {
   },
   events: {
     eyebrow: 'Around you',
-    title: 'Things happening near you',
+    title: 'Events to explore',
     sub: 'Filtered to things worth leaving the room for.',
   },
   people: {
     eyebrow: 'People with similar interests',
     title: 'You are not the only one',
-    sub: 'What other people on your campus pick up, as anonymous counts.',
+    sub: 'Explore the sample community by interest.',
   },
   circles: {
     eyebrow: 'Interest circles',
@@ -231,7 +230,6 @@ export default function SidequestsPage() {
     })
   }, [discover])
 
-  const hasCollege = Boolean(getSelectedCollege()?.id)
   const hasInterests = selected.length > 0
 
   const onSave = useCallback(
@@ -331,7 +329,6 @@ export default function SidequestsPage() {
               visible={eventsNear}
               interestSlugs={slugs}
               hasInterests={hasInterests}
-              hasCollege={hasCollege}
               interestNameFor={interestNameFor}
             />
           </Section>

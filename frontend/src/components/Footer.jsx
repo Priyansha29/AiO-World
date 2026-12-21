@@ -1,21 +1,30 @@
+import { useState } from 'react'
 import './Footer.css'
 
 function Footer() {
+  const [taps, setTaps] = useState(0)
+  const night = taps === 3
   return (
-    <footer className="footer" id="footer">
+    <footer className={night ? "footer footer--stars" : "footer"} id="footer">
       <div className="footer__inner">
         <div className="footer__brand">
-          <span className="footer__mark" aria-hidden="true">
-            A
-          </span>
+          <button type="button" className="footer__mark" aria-expanded={night}
+            title={night ? 'Close the night sky' : 'Tap three times'}
+            aria-label={night ? 'Close the night sky' : 'AiO secret, tap three times'}
+            onClick={() => setTaps(night ? 0 : taps + 1)}>
+            {night ? '✦' : taps ? '·'.repeat(taps) : 'A'}
+          </button>
           <span className="footer__name">AiO World</span>
         </div>
-        <p className="footer__note">
-          Made by students, for students. No downloads, no drama — just a tab
-          that works as hard as you do.
-        </p>
+        {night && (
+          <aside className="footer__secret" role="status">
+            <h2>You found the night shift.</h2>
+            <p>Two more secrets are hiding in <a href="#/learn/resources">Student resources</a>. Search for <strong>chai</strong> or <strong>42</strong>.</p>
+          </aside>
+        )}
+        <p className="footer__note">Made by students, for students.</p>
         <p className="footer__legal">
-          © {new Date().getFullYear()} AiO World · Built with care, not hype.
+          © {new Date().getFullYear()} AiO World
         </p>
       </div>
     </footer>

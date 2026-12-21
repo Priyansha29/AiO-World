@@ -1,8 +1,7 @@
 /**
  * Sidequests loading / empty / error states.
  *
- * Same roles and tone as `features/campus/components/States.jsx` — a polite
- * `role="status"` for things that are merely absent, an assertive
+ * Use a polite `role="status"` for things that are merely absent, an assertive
  * `role="alert"` when something failed — but written for this section's voice.
  *
  * The error copy is fixed and calm on purpose. "Something got lost somewhere."

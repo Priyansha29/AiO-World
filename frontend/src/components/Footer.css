@@ -70,3 +70,16 @@
   font-size: 13px;
   color: var(--faint);
 }
+
+.footer--stars {
+  background-color: #10182c;
+  background-image: radial-gradient(1px 1px at 24px 9px, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 17px 65px, #ffe4ae, transparent),
+    radial-gradient(1px 1px at 72px 51px, #cfdbff, transparent),
+    radial-gradient(ellipse at bottom right, #4f427e, transparent 74%);
+  background-size: 101px 129px, 155px 110px, 63px 87px, cover;
+}
+.footer__secret h2 { font-size: 1.55rem; margin-bottom: .4rem; }
+.footer__secret a { color: var(--peach); text-decoration: underline; }
+.footer__secret strong { color: var(--peach); }
+.footer__mark { min-width: 44px; height: 44px; }

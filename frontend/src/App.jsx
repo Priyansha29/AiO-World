@@ -10,8 +10,6 @@ import CursorTrail from './components/CursorTrail'
 import { findPlatformSection } from './components/platform/platform-data'
 import { useHashRoute } from './router/hash-router'
 
-const CollegeSetupPage = lazy(() => import('./features/campus/pages/CollegeSetupPage'))
-const CampusHubPage = lazy(() => import('./features/campus/pages/CampusHubPage'))
 const SidequestsPage = lazy(() => import('./features/sidequests/pages/SidequestsPage'))
 const RoadmapDetailPage = lazy(() => import('./features/career/pages/RoadmapDetailPage'))
 const LibraryPage = lazy(() => import('./features/learn/library/pages/LibraryPage'))
@@ -36,8 +34,6 @@ function renderRoute(route) {
   const subjectMatch = route.match(/^\/learn\/subjects\/([\w-]+)$/)
   const toolMatch = route.match(/^\/tools\/([\w-]+)$/)
 
-  if (route === '/setup') return <CollegeSetupPage />
-  if (route === '/campus') return <CampusHubPage />
   if (route === '/play/guess-who') return <GuessWhoPage />
   if (route === '/soundscape' || route === '/focus' || route === '/elsewhere') return <SoundscapePage />
   if (route === '/demo') return <Demo />

@@ -36,7 +36,7 @@ export default function SubjectsPage() {
             Learn by <em>subject.</em>
           </h1>
           <p className="sbj-hero__sub">
-            Choose a subject to find reading, lessons and practice, or browse the{' '}
+            Open a subject for revision notes, a worked example and a self-check. Find more in the{' '}
             <a href="#/learn/resources" className="underline">student resource directory</a>.
           </p>
         </header>
@@ -54,7 +54,7 @@ export default function SubjectsPage() {
           searchLabel="Search subjects"
           hrefFor={(subject) => `#/learn/subjects/${subject.id}`}
           renderMeta={(subject) => (
-            <span className="sbj-meta">{forSubject(subject.id).length} resources</span>
+            <span className="sbj-meta">{forSubject(subject.id).length} resources · Notes & quiz</span>
           )}
           emptyTitle="No subjects yet."
           emptyBody="The subject catalogue is waiting for its first entry — it should never be empty."

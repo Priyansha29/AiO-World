@@ -1,21 +1,5 @@
-/**
- * Local discovery — events near the student.
- *
- * The six filters the brief asks for are chips, not a select: near me, my
- * campus, this week, weekend, free, my interests. "Near me" and "my campus" are
- * server-side concepts (the request carries the student's college, and the
- * catalogue filters on it), so they are distinguished from the client-side ones
- * in the code and both drive the same request.
- *
- * Filter state is local and the list refetches per change. Nothing is cached
- * across filter combinations — the catalogue is small, and a stale event list is
- * worse than one more request.
- *
- * The demo disclaimer is not optional. Every event here is invented, and a page
- * that shows a plausible venue and time without saying so would be lying to
- * somebody looking for a Saturday.
- */
-import { useMemo, useState } from 'react'
+/** Example events can be filtered by date, cost and selected interests. */
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Glyph } from './Glyph'
 import { CardSkeleton, EmptyState, ErrorState } from './States'
@@ -25,8 +9,6 @@ import { formatEventWhen, isWeekend } from '../domain/sidequest-types'
 const ease = [0.25, 0.1, 0.25, 1]
 
 const FILTERS = [
-  { key: 'nearMe', label: 'Near me' },
-  { key: 'myCampus', label: 'My campus' },
   { key: 'thisWeek', label: 'This week' },
   { key: 'weekend', label: 'Weekend' },
   { key: 'free', label: 'Free' },
@@ -38,11 +20,10 @@ const FILTERS = [
  *   visible: boolean,
  *   interestSlugs: string[],
  *   hasInterests: boolean,
- *   hasCollege: boolean,
  *   interestNameFor: (slug: string) => string,
  * }} props
  */
-export default function LocalEvents({ visible, interestSlugs, hasInterests, hasCollege, interestNameFor }) {
+export default function LocalEvents({ visible, interestSlugs, hasInterests, interestNameFor }) {
   const [active, setActive] = useState(() => new Set())
 
   const myInterests = active.has('myInterests') && hasInterests
@@ -54,13 +35,7 @@ export default function LocalEvents({ visible, interestSlugs, hasInterests, hasC
     within: active.has('thisWeek') ? 7 : 60,
   })
 
-  const events = useMemo(() => {
-    let list = data?.events ?? []
-    // "My campus" and "Near me" narrow the list the server already scoped to the
-    // student's college; doing it here keeps the chips instant.
-    if (active.has('myCampus')) list = list.filter((event) => event.collegeId)
-    return list
-  }, [data, active])
+  const events = data?.events ?? []
 
   const toggle = (key) => {
     setActive((current) => {
@@ -79,12 +54,7 @@ export default function LocalEvents({ visible, interestSlugs, hasInterests, hasC
         aria-label="Filter events"
       >
         {FILTERS.map((filter) => {
-          // A filter that cannot do anything is disabled rather than silently
-          // returning everything: "my interests" with nothing picked, or
-          // "my campus" with no campus chosen.
-          const unavailable =
-            (filter.key === 'myInterests' && !hasInterests) ||
-            (filter.key === 'myCampus' && !hasCollege)
+          const unavailable = filter.key === 'myInterests' && !hasInterests
           const isOn = active.has(filter.key)
 
           return (
@@ -95,13 +65,7 @@ export default function LocalEvents({ visible, interestSlugs, hasInterests, hasC
               onClick={() => toggle(filter.key)}
               aria-pressed={isOn}
               disabled={unavailable}
-              title={
-                unavailable
-                  ? filter.key === 'myInterests'
-                    ? 'Pick an interest first'
-                    : 'Choose a college first'
-                  : undefined
-              }
+              title={unavailable ? 'Pick an interest first' : undefined}
             >
               {filter.label}
             </button>

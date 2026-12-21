@@ -1,7 +1,7 @@
 /**
  * Data hooks for the Sidequests page.
  *
- * Same contract as `features/campus/services/use-campus-data.js`: components
+ * Components
  * receive `{ data, loading, error, retry }` and never fetch for themselves.
  *
  * Three additions this feature needs:
@@ -21,7 +21,6 @@
  *     reconcile two copies of the same truth.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { getSelectedCollege } from '../../campus/services/profile-store'
 import {
   SidequestsError,
   addInterests as addInterestsRequest,
@@ -57,7 +56,7 @@ import { getSavedMirror, mirrorSaved, syncSavedMirror } from './sidequests-store
  * the `key` that produced it, and the hook is loading exactly when the key it
  * has is not the key it wants. A caller passes a key describing its inputs
  * (`useEvents` passes its filters, `useForYou` its limit), so changing a filter
- * or a campus produces a new key and therefore a loading state — with no
+ * produces a new key and therefore a loading state — with no
  * `setState` at the top of the effect, which would start an extra render and
  * cost the component React Compiler optimisation. The retry counter is folded
  * into the key for the same reason.
@@ -119,17 +118,6 @@ function useAsyncData(fetcher, { enabled = true, key = '', initialData = null } 
   }
 }
 
-/**
- * The selected college id, read during render.
- *
- * The Campus store caches its profile in a module variable, so this costs
- * nothing and — unlike a `useState` seeded by an effect — it is a genuine
- * dependency. Changing campus in another view and coming back re-reads the new
- * value and refetches everything college-aware.
- */
-function useCollegeId() {
-  return getSelectedCollege()?.id ?? null
-}
 
 /* ── Overview (the first viewport) ───────────────────────────────────────── */
 
@@ -146,16 +134,7 @@ function useCollegeId() {
  * that relationship belongs.
  */
 export function useSidequestsOverview({ revision = 0 } = {}) {
-  const collegeId = useCollegeId()
-
-  const fetcher = useCallback(
-    ({ signal }) => fetchOverview({ collegeId, signal }),
-    // Circles, people counts and the shelf are all college-aware, so a different
-    // campus is a different answer and must be a different request.
-    [collegeId],
-  )
-
-  return useAsyncData(fetcher, { key: `${collegeId ?? 'none'}#${revision}` })
+  return useAsyncData(fetchOverview, { key: String(revision) })
 }
 
 /* ── Interests ───────────────────────────────────────────────────────────── */
@@ -350,9 +329,7 @@ export function useEvents({ enabled = true, interests = [], free = false, weeken
 /* ── Circles ─────────────────────────────────────────────────────────────── */
 
 export function useCircles({ enabled = true } = {}) {
-  const collegeId = useCollegeId()
-  const fetcher = useCallback(({ signal }) => fetchCircles({ collegeId, signal }), [collegeId])
-  return useAsyncData(fetcher, { enabled, key: collegeId ?? 'none' })
+  return useAsyncData(fetchCircles, { enabled })
 }
 
 /**
@@ -426,9 +403,7 @@ export function useCircleMembership() {
 /* ── People ──────────────────────────────────────────────────────────────── */
 
 export function usePeople({ enabled = true } = {}) {
-  const collegeId = useCollegeId()
-  const fetcher = useCallback(({ signal }) => fetchPeople({ collegeId, signal }), [collegeId])
-  return useAsyncData(fetcher, { enabled, key: collegeId ?? 'none' })
+  return useAsyncData(fetchPeople, { enabled })
 }
 
 /* ── Weekly ──────────────────────────────────────────────────────────────── */

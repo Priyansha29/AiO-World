@@ -1,9 +1,7 @@
 /**
  * Sidequests local identity and preference cache.
  *
- * Two jobs, both following the convention `features/campus/services/profile-store.js`
- * set: keep the awkward bits behind one interface so the swap is a one-file
- * change later.
+ * Two jobs, one storage interface.
  *
  *  1. **Identity.** There is no authentication in AiO World, so the backend
  *     needs an opaque id to key saved items, picked interests and circle joins.

@@ -1,17 +1,24 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Navbar from '../../components/Navbar'
-import { CATALOG, selectResources } from './catalog'
+import { SUBJECTS } from '../../shared/taxonomy'
+import { guideForQuery, resourcesForSection, selectResources } from './catalog'
 import { TOPICS } from './sections'
 import ResourceGrid, { BookmarkIcon } from './ResourceGrid'
 import { useBookmarks } from './use-bookmarks'
 import './resources.css'
 
+const StudyBreak = lazy(() => import('./StudyBreak'))
+
 const PAGE_SIZE = 12
+const subjects = [...SUBJECTS].sort((a, b) => a.label.localeCompare(b.label))
 const shortcuts = {
   dsa: ['#/learn/library/book/demo-dsa-quick-reference', 'Read the DSA guide'],
   'resume-tips': ['#/career/resume', 'Build a resume'],
   'hiring-insights': ['#/career/ats-scanner', 'Compare a job description'],
   interviews: ['#/career/companies', 'Practise coding questions'],
+  certificates: ['#/learn/certifications', 'Other credentials'],
+  certifications: ['#/learn/certificates', 'Free certificates'],
+  playlists: ['#/learn/subjects', 'Subject notes'],
   courses: ['#/learn/subjects', 'Browse subjects'],
   projects: ['#/career/roadmaps', 'Explore roadmaps'],
 }
@@ -20,6 +27,8 @@ function ResourcePage({ platform, section }) {
   const directory = section.key === 'resources'
   const bookmarks = useBookmarks()
   const [query, setQuery] = useState('')
+  const [subject, setSubject] = useState('all')
+  const [language, setLanguage] = useState('all')
   const [topic, setTopic] = useState('all')
   const [access, setAccess] = useState('all')
   const [savedOnly, setSavedOnly] = useState(false)
@@ -29,16 +38,26 @@ function ResourcePage({ platform, section }) {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  const pool = directory ? CATALOG : CATALOG.filter((item) => item.collection === section.key)
+  const pool = resourcesForSection(section.key)
+  const available = new Set(pool.flatMap(item => item.subjects))
+  const relevant = subjects.filter(item => available.has(item.key))
+  const playlists = section.key === 'playlists' || topic === 'YouTube'
   const options = [...new Set(pool.map((item) => item.access))]
-  const results = selectResources(pool, { query, topic, access, saved: savedOnly ? bookmarks.saved : null })
+  const results = selectResources(pool, { query, topic, subject, language, access, saved: savedOnly ? bookmarks.saved : null })
   const savedCount = pool.filter((item) => bookmarks.saved.includes(item.id)).length
-  const filtered = query || topic !== 'all' || access !== 'all' || savedOnly
+  const code = query.trim().toLowerCase()
+  const secret = directory && (code === 'chai' || code === '42')
+  const guide = subject === 'all'
+    ? directory && !savedOnly && guideForQuery(query)
+    : subjects.find(item => item.key === subject)
+  const filtered = query || subject !== 'all' || language !== 'all' || topic !== 'all' || access !== 'all' || savedOnly
   const [shortcut, action] = shortcuts[section.key] ?? ['#/learn/notes', 'My notes']
 
   function clearFilters() {
     setQuery('')
     setTopic('all')
+    setSubject('all')
+    setLanguage('all')
     setAccess('all')
     setSavedOnly(false)
     setLimit(PAGE_SIZE)
@@ -56,10 +75,23 @@ function ResourcePage({ platform, section }) {
         <header className="res-hero">
           <div>
             <h1>{section.label}<span>.</span></h1>
-            <p>{directory ? 'Find study materials, scholarships and career opportunities. Save your favourites on this device.' : section.desc}</p>
+            <p>{directory ? 'Choose a subject, find a lesson or save a resource for later. Bookmarks stay on this device.' : section.desc}</p>
           </div>
           <div className="res-books" aria-hidden="true" />
         </header>
+        {directory && (
+          <nav className="res-jumps" aria-label="Study shortcuts">
+            <a href="#/learn/subjects">Revision notes →</a>
+            <a href="#/learn/playlists">YouTube playlists →</a>
+            <a href="#/learn/certificates">Free certificates →</a>
+          </nav>
+        )}
+        {section.key === 'certificates' && (
+          <div className="res-terms">
+            <strong>How to earn a certificate</strong>
+            <p>Complete the required work with a free account. For Harvard courses, choose the free CS50 certificate. The verified edX version costs extra. Full Stack Open offers a certificate after the required exercises. University credit is separate.</p>
+          </div>
+        )}
         <section aria-label="Find resources">
           <div className="res-filters">
             <label className="res-search">
@@ -70,6 +102,21 @@ function ResourcePage({ platform, section }) {
                 placeholder={directory ? 'Search by topic, provider or exam' : `Search ${section.label.toLowerCase()}`}
                 onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE) }} />
             </label>
+            {relevant.length > 1 && (
+              <select aria-label="Filter by subject" value={subject}
+                onChange={event => { setSubject(event.target.value); setLimit(PAGE_SIZE) }}>
+                <option value="all">All subjects</option>
+                {relevant.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
+              </select>
+            )}
+            {playlists && (
+              <select aria-label="Filter by language" value={language}
+                onChange={event => { setLanguage(event.target.value); setLimit(PAGE_SIZE) }}>
+                <option value="all">All languages</option>
+                <option>English</option>
+                <option>Hindi</option>
+              </select>
+            )}
             {options.length > 1 && (
               <select aria-label="Filter by access" value={access}
                 onChange={(event) => { setAccess(event.target.value); setLimit(PAGE_SIZE) }}>
@@ -86,19 +133,31 @@ function ResourcePage({ platform, section }) {
             <div className="res-topics" role="group" aria-label="Filter by topic">
               {['all', ...TOPICS].map((value) => (
                 <button key={value} type="button" aria-pressed={topic === value}
-                  onClick={() => { setTopic(value); setLimit(PAGE_SIZE) }}>
+                  onClick={() => { setTopic(value); setLanguage('all'); setLimit(PAGE_SIZE) }}>
                   {value === 'all' ? 'All' : value}
                 </button>
               ))}
             </div>
           )}
         </section>
+        {guide && (
+          <a className="res-guide-link" href={'#/learn/subjects/' + guide.key}>
+            Open {guide.label} notes and self-check →
+          </a>
+        )}
+        {secret && (
+          <Suspense fallback={<p role="status">Opening surprise…</p>}>
+            <StudyBreak code={code} />
+          </Suspense>
+        )}
         <div className="res-count">
-          <h2 role="status">{results.length} {savedOnly ? 'saved ' : ''}{results.length === 1 ? 'resource' : 'resources'}</h2>
+          <h2 role="status">{secret && !results.length ? 'Secret unlocked' : (
+            <>{results.length} {savedOnly ? 'saved ' : ''}{results.length === 1 ? 'resource' : 'resources'}</>
+          )}</h2>
           {filtered && <button type="button" onClick={clearFilters}>Clear filters</button>}
         </div>
         <ResourceGrid items={results.slice(0, limit)} bookmarks={bookmarks} />
-        {!results.length && (
+        {!secret && !guide && !results.length && (
           <div className="pf-empty">
             <p className="pf-empty__title">{savedOnly && !savedCount ? 'No saved resources here yet.' : 'No matching resources.'}</p>
             <p className="pf-empty__body">{savedOnly && !savedCount ? 'Use the bookmark on a resource to keep it on this device.' : 'Try a shorter search or clear your filters.'}</p>

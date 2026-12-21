@@ -7,7 +7,9 @@ const EXPLORE = [
     ...LEARN,
     items: [
       { label: 'Student resources', desc: 'Textbooks, scholarships, research and study tools', href: '#/learn/resources' },
-      { label: 'Browse subjects', desc: 'From biology and economics to programming', href: '#/learn/subjects' },
+      { label: 'Browse subjects', desc: 'Revision notes, self-checks and video lessons', href: '#/learn/subjects' },
+      { label: 'Free certificates', desc: 'Find courses with a free completion certificate', href: '#/learn/certificates' },
+      { label: 'Video playlists', desc: 'Watch full lessons in English or Hindi', href: '#/learn/playlists' },
       { label: 'DSA practice', desc: 'Visualise algorithms and solve problems', href: '#/learn/dsa' },
       { label: 'Web Development', desc: 'From first tag to first deploy', href: '#/learn/library/book/javascript-info' },
     ],

@@ -15,6 +15,12 @@ import {
   SUBJECTS,
 } from '../../../../shared/taxonomy.js'
 
+export const abbreviations = {
+  'computer-networks': ['CN', 'computer networking'], 'operating-systems': ['OS'], dsa: ['DAA', 'design and analysis of algorithms'],
+  'software-engineering': ['SE'], dbms: ['database management systems', 'database', 'SQL'],
+  'machine-learning': ['ML'], 'discrete-mathematics': ['DM'], 'generative-ai': ['GenAI'],
+}
+
 /** Group order for display, straight from the taxonomy (no new grouping). */
 export const SUBJECT_GROUP_ORDER = SUBJECT_GROUPS.map((group) => group.key)
 
@@ -40,7 +46,7 @@ export function subjectToRecord(subject) {
     group: group?.key ?? null,
     groupLabel: group?.label ?? null,
     skills: skills.map((skill) => skill.key),
-    aliases: [subject.key],
+    aliases: [subject.key, ...(abbreviations[subject.key] ?? [])],
     tags: group ? [group.label] : [],
   }
 }

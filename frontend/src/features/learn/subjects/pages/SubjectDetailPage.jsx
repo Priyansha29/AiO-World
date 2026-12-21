@@ -4,10 +4,10 @@ import PlatformNav from '../../../../components/platform/PlatformNav'
 import CatalogDetail from '../../../../shared/catalog/CatalogDetail'
 import {
   LEGACY_LIBRARY_CATEGORIES,
-  groupForSubject,
   skillsForSubject,
   SUBJECT_BY_KEY,
 } from '../../../../shared/taxonomy'
+import RevisionGuide from '../RevisionGuide'
 import { SUBJECT_NOTES } from '../data/notes'
 import { getSubjectNotes } from '../services/notes'
 import ResourceGrid from '../../../resources/ResourceGrid'
@@ -85,7 +85,6 @@ export default function SubjectDetailPage({ subjectId }) {
     )
   }
 
-  const group = groupForSubject(subject.key)
   const skills = skillsForSubject(subject.key).map((skill) => skill.label)
   const notesEntry = SUBJECT_NOTES[subject.key]
   const noteFiles = getSubjectNotes({
@@ -107,9 +106,9 @@ export default function SubjectDetailPage({ subjectId }) {
           record={subject}
           backHref="#/learn/subjects"
           backLabel="All subjects"
-          facts={[{ label: 'Subject group', value: group?.label ?? 'Ungrouped' }]}
           sections={relatedSections(subject.key, skills, noteFiles)}
         >
+          <RevisionGuide subject={subject} resources={resources} />
           <div className="res-count sbj-links">
             <h2>Study resources</h2>
             <a href={`#/learn/notes?subject=${subject.key}`}>Take notes →</a>
