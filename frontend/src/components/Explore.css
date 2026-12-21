@@ -3,7 +3,7 @@
   padding: clamp(88px, 11vh, 136px) clamp(20px, 5vw, 56px) clamp(88px, 10vw, 136px);
   background: radial-gradient(
     ellipse 85% 45% at 50% 0%,
-    rgba(245, 243, 236, 0.04),
+    color-mix(in srgb, var(--ink) 4%, transparent),
     transparent 70%
   );
 }
@@ -19,7 +19,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.3em;
-  color: rgba(245, 243, 236, 0.65);
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
 }
 
 .explore__title {
@@ -36,7 +36,7 @@
   margin: 0;
   font-size: clamp(1rem, 1.35vw, 1.125rem);
   line-height: 1.55;
-  color: rgba(245, 243, 236, 0.78);
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
   max-width: 46ch;
   text-wrap: pretty;
 }
@@ -51,10 +51,10 @@
 .explore-group {
   display: flex;
   flex-direction: column;
-  background: rgba(245, 243, 236, 0.045);
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(245, 243, 236, 0.14);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 20px;
   box-shadow: var(--shadow-soft);
   padding: clamp(24px, 3vw, 30px) clamp(20px, 2.5vw, 26px) 24px;
@@ -67,13 +67,13 @@
 
 .explore-group:hover {
   transform: translateY(-4px);
-  background: rgba(245, 243, 236, 0.075);
+  background: color-mix(in srgb, var(--ink) 7.5%, transparent);
   box-shadow: var(--shadow);
-  border-color: rgba(245, 243, 236, 0.3);
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
 }
 
 .explore-group:focus-within {
-  border-color: rgba(245, 243, 236, 0.32);
+  border-color: color-mix(in srgb, var(--ink) 32%, transparent);
 }
 
 .explore-group__accent {
@@ -96,7 +96,7 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--group-accent, var(--accent)) 28%, transparent);
   }
   100% {
-    border-color: rgba(245, 243, 236, 0.14);
+    border-color: color-mix(in srgb, var(--ink) 14%, transparent);
     box-shadow: var(--shadow-soft);
   }
 }
@@ -135,7 +135,7 @@
   flex-direction: column;
   gap: 3px;
   padding: 15px 4px;
-  border-top: 1px solid rgba(245, 243, 236, 0.1);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
   text-decoration: none;
   transition:
     padding-left 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -144,10 +144,10 @@
   &:hover,
   &:focus-visible {
     padding-left: 8px;
-    border-top-color: rgba(245, 243, 236, 0.26);
+    border-top-color: color-mix(in srgb, var(--ink) 26%, transparent);
   }
   &:focus-visible {
-    outline: 2px solid #f5f3ec;
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -156,12 +156,12 @@
 .explore-group__label {
   font-size: 15px;
   font-weight: 500;
-  color: rgba(245, 243, 236, 0.9);
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
   transition: color 0.2s ease;
 }
 
 .explore-group__link:hover .explore-group__label {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .explore-group__desc {

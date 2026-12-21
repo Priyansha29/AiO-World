@@ -32,7 +32,6 @@ export const CONTENT_TYPES = [
   'challenge',
   'fact',
   'resource',
-  'event_reference',
 ]
 
 export const DIFFICULTIES = ['beginner', 'intermediate', 'advanced', 'any']
@@ -93,18 +92,9 @@ const CONTENT_TYPE_META = {
   challenge: { label: 'Challenge', glyph: 'challenge' },
   fact: { label: 'Fact', glyph: 'fact' },
   resource: { label: 'Resource', glyph: 'resource' },
-  event_reference: { label: 'At an event', glyph: 'event_reference' },
 }
 
-/**
- * `event_reference` is the one type that is not really content — it points at
- * something happening in person, so it reads as a nudge rather than a thing to
- * read.
- */
-const EVENT_REFERENCE_LABEL = 'Worth showing up for'
-
 export function contentTypeLabel(type) {
-  if (type === 'event_reference') return EVENT_REFERENCE_LABEL
   return CONTENT_TYPE_META[type]?.label ?? 'Sidequest'
 }
 
@@ -159,87 +149,6 @@ export function difficultyLabel(difficulty) {
  * @property {string[]} [reasons]  Present only on the ranked "for you" shelf.
  * @property {number} [score]      Present only on the ranked "for you" shelf.
  */
-
-/**
- * @typedef {Object} SidequestEvent
- * @property {string} id
- * @property {string} title
- * @property {string} description
- * @property {string} category
- * @property {string} startTime
- * @property {string} endTime
- * @property {string} venue
- * @property {string} city
- * @property {string|null} collegeId
- * @property {string} organizer
- * @property {string} [registrationUrl]
- * @property {boolean} isFree
- * @property {boolean} isActive
- * @property {string[]} interestSlugs
- */
-
-/**
- * @typedef {Object} InterestCircle
- * @property {string} id
- * @property {string} name
- * @property {string} slug
- * @property {string} description
- * @property {string} interestSlug
- * @property {string|null} collegeId
- * @property {string|null} city
- * @property {number} memberCount
- * @property {boolean} isActive
- * @property {boolean} joined   Added by the service layer.
- */
-
-/* ── Formatting ──────────────────────────────────────────────────────────── */
-
-const DAY_MS = 86_400_000
-
-/** Midnight today, so "this week" comparisons are not skewed by the hour. */
-function startOfToday() {
-  const now = new Date()
-  now.setHours(0, 0, 0, 0)
-  return now.getTime()
-}
-
-/**
- * "Tonight", "Tomorrow", "Saturday", "12 Mar" — the shape a student actually
- * scans for when deciding whether to go.
- */
-export function formatEventWhen(iso) {
-  if (!iso) return ''
-  const then = new Date(iso)
-  const dayDelta = Math.round((then.getTime() - startOfToday()) / DAY_MS)
-  const time = then.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
-
-  if (dayDelta === 0) return `Tonight, ${time}`
-  if (dayDelta === 1) return `Tomorrow, ${time}`
-  if (dayDelta > 0 && dayDelta < 7) {
-    return then.toLocaleDateString(undefined, { weekday: 'long' })
-  }
-  return then.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
-}
-
-export function isWeekend(iso) {
-  const day = new Date(iso).getDay()
-  return day === 0 || day === 6
-}
-
-/** "in 3 days" / "3 days ago", for the saved list. */
-export function formatRelative(iso) {
-  if (!iso) return ''
-  const diff = Date.now() - new Date(iso).getTime()
-  const minutes = Math.round(diff / 60_000)
-  if (minutes < 1) return 'just now'
-  if (minutes < 60) return `${minutes} min ago`
-  const hours = Math.round(minutes / 60)
-  if (hours < 24) return `${hours} hr ago`
-  const days = Math.round(hours / 24)
-  if (days < 30) return `${days} day${days === 1 ? '' : 's'} ago`
-  const months = Math.round(days / 30)
-  return `${months} month${months === 1 ? '' : 's'} ago`
-}
 
 /**
  * A stable 0–1 value from any string, used to give each item a consistent

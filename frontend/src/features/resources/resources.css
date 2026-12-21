@@ -231,3 +231,6 @@
   35% { opacity: .9; }
   100% { opacity: 0; transform: translateY(-6px); }
 }
+
+[data-theme="Paper"] .res-card[data-topic] { --tone: var(--accent); }
+[data-theme="Paper"] :is(.res-terms strong, .res-card[data-certificate=true] .res-card__bottom span:last-child) { color: #196043; }

@@ -15,7 +15,7 @@ const shortcuts = {
   dsa: ['#/learn/library/book/demo-dsa-quick-reference', 'Read the DSA guide'],
   'resume-tips': ['#/career/resume', 'Build a resume'],
   'hiring-insights': ['#/career/ats-scanner', 'Compare a job description'],
-  interviews: ['#/career/companies', 'Practise coding questions'],
+  interviews: ['#/career/placement-prep', 'Try placement questions'],
   certificates: ['#/learn/certifications', 'Other credentials'],
   certifications: ['#/learn/certificates', 'Free certificates'],
   playlists: ['#/learn/subjects', 'Subject notes'],

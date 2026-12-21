@@ -29,7 +29,7 @@ function PlatformNav() {
       >
         {platform.label} home
       </a>
-      {platform.sections.map((section) => (
+      {platform.sections.filter(section => section.key !== 'subjects').map((section) => (
         <a
           key={section.href}
           aria-current={route === section.href ? 'page' : undefined}

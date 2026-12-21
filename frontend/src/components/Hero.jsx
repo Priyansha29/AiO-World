@@ -1,7 +1,6 @@
 import ElsewhereHero from './ui/elsewhere-hero'
 
 const LINKS = [
-  { label: 'Subjects', href: '#/learn/subjects' },
   { label: 'Learn', href: '#/learn' },
   { label: 'Career', href: '#/career' },
   { label: 'Fun', href: '#/fun' },

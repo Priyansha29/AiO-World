@@ -14,6 +14,7 @@ import { Router, type Request, type Response } from "express";
 import {
   addInterests,
   completeWeekly,
+  getActivities,
   getCircles,
   getContent,
   getDiscover,
@@ -38,6 +39,7 @@ const router = Router();
 
 /* ── Overview (the first viewport's single request) ──────────────────────── */
 
+router.get("/sidequests/activities", getActivities);
 router.get("/sidequests/overview", getOverview);
 
 /* ── Interests ───────────────────────────────────────────────────────────── */

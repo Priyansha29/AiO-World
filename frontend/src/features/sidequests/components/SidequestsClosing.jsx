@@ -43,9 +43,9 @@ export default function SidequestsClosing() {
         Go build the rest of your life.
       </motion.p>
 
-      <motion.a
+      <motion.button
         className="sq-closing__back"
-        href="#top"
+        onClick={() => window.scrollTo(0, 0)}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: '-60px' }}
@@ -53,7 +53,7 @@ export default function SidequestsClosing() {
       >
         <Glyph name="mountain" size={15} />
         <span>Back to the top</span>
-      </motion.a>
+      </motion.button>
     </footer>
   )
 }

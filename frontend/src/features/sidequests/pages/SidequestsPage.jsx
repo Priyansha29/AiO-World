@@ -1,373 +1,148 @@
-/**
- * The Sidequests page — the section's only route.
- *
- * Ten layers, in the order the brief gives them, each with its own data
- * lifecycle. Two decisions shape the whole file:
- *
- *   1. **One request for the first viewport.** `GET /overview` returns the
- *      interests, six ranked picks, the weekly sidequest, a few circles and the
- *      people counts — roughly a fifth of the catalogue. Everything below the
- *      fold (events, the full circle list, saved) loads when its section first
- *      approaches the viewport, so scrolling the page is what fetches more.
- *
- *   2. **Failure is per section, not per page.** If the events request fails,
- *      only the events block shows "Something got lost somewhere." with a
- *      working retry. The shelf above it stays on screen. A single dead request
- *      should not blank a page that is mostly fine.
- *
- * The interest picker is the only control that changes the shape of the rest of
- * the page, so a change there refetches the overview and the discovery seed —
- * everything downstream is a function of what was picked.
- */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Navbar from '../../../components/Navbar'
+import useLocalList from '../../resources/use-local-list'
+import { fitsBreak, weeklyPick, toggleId, pickAnother } from '../domain/activities'
 import Section from '../components/Section'
 import SidequestsHero from '../components/SidequestsHero'
 import InterestSelector from '../components/InterestSelector'
-import ForYouShelf from '../components/ForYouShelf'
-import DiscoveryShelf from '../components/DiscoveryShelf'
-import SidequestOfTheWeek from '../components/SidequestOfTheWeek'
-import LocalEvents from '../components/LocalEvents'
-import PeopleLikeYou from '../components/PeopleLikeYou'
-import InterestCircles from '../components/InterestCircles'
-import SavedForLater from '../components/SavedForLater'
+import ContentCard from '../components/ContentCard'
 import SidequestsClosing from '../components/SidequestsClosing'
-import { ErrorState } from '../components/States'
-import {
-  useDiscover,
-  useInterests,
-  usePeople,
-  useSavedSidequests,
-  useSidequestsOverview,
-  useWeekly,
-} from '../services/use-sidequests'
 import '../sidequests.css'
 
-/** A short heading used by several sections; kept here so the page reads as one plan. */
-const copy = {
-  forYou: {
-    eyebrow: 'For you',
-    title: 'Picked for you',
-    sub: 'Built from what you picked, spread out so it is not the same thing five times.',
-  },
-  discover: {
-    eyebrow: 'Discover something new',
-    title: 'Go a little off-script.',
-    sub: 'Not everything has to be productive. Take this seriously, or roll again.',
-  },
-  weekly: {
-    eyebrow: 'Sidequest of the week',
-    title: 'One thing, all week',
-    sub: 'The same pick for everybody until Monday. No streak, no points.',
-  },
-  events: {
-    eyebrow: 'Around you',
-    title: 'Events to explore',
-    sub: 'Filtered to things worth leaving the room for.',
-  },
-  people: {
-    eyebrow: 'People with similar interests',
-    title: 'You are not the only one',
-    sub: 'Explore the sample community by interest.',
-  },
-  circles: {
-    eyebrow: 'Interest circles',
-    title: 'Find your people',
-    sub: 'A name, a shared interest, and a way to say you are in. That is all a circle is.',
-  },
-  saved: {
-    eyebrow: 'Save for later',
-    title: 'Kept for you',
-    sub: 'Nothing here is urgent. That is the point.',
-  },
+function jumpTo(id) {
+  const section = document.getElementById(id)
+  section.focus({ preventScroll: true })
+  section.scrollIntoView({ block: 'start' })
 }
 
-export default function SidequestsPage() {
-  // The selection and the overview are mutually dependent: the overview *is* the
-  // personalisation, and changing the selection changes the answer. The counter
-  // lives here rather than inside either hook, because this is the only place
-  // that sees both.
-  const [interestRevision, setInterestRevision] = useState(0)
-  const overview = useSidequestsOverview({ revision: interestRevision })
-  const { catalogue, selected, selectedIds, slugs, add, remove, busy: savingInterests } =
-    useInterests(overview)
-  const weekly = useWeekly({ seed: overview.data?.weekly ?? null })
-  // Seeded from the overview, so the discovery section has a card on arrival
-  // and costs no request until somebody presses something.
-  const discover = useDiscover({ seed: overview.data?.discoverySeed ?? null })
+function Activities({ items, interests }) {
+  const known = id => items.some(item => item.id === id)
+  const [saved, setSaved, tempSaved] = useLocalList('aioworld.sidequests.saved', known)
+  const [done, setDone, tempDone] = useLocalList('aioworld.sidequests.done', known)
+  const [picks, setPicks, tempPicks] = useLocalList('aioworld.sidequests.interests', id => interests.some(i => i.id === id))
+  const [weekly] = useState(() => weeklyPick(items))
+  const [spotlight, setSpotlight] = useState(weekly)
+  const [minutes, setMinutes] = useState(0)
+  const [view, setView] = useState('All')
+  const [limit, setLimit] = useState(6)
+  const bySlug = new Map(interests.map(i => [i.slug, i]))
+  const match = item => picks.includes(bySlug.get(item.interestSlug)?.id)
+  const views = {
+    All: items,
+    'My interests': items.filter(match),
+    Saved: items.filter(item => saved.includes(item.id)),
+    Completed: items.filter(item => done.includes(item.id)),
+  }
+  const results = views[view].filter(item => fitsBreak(item, minutes))
+  const available = items.filter(item => fitsBreak(item, minutes))
+  const preferred = available.filter(match)
+  const pool = preferred.some(item => item !== spotlight) ? preferred : available
 
-  const [eventsNear, setEventsNear] = useState(false)
-  const [peopleNear, setPeopleNear] = useState(false)
-  const [circlesNear, setCirclesNear] = useState(false)
-  const [savedNear, setSavedNear] = useState(false)
+  function surprise() {
+    setSpotlight(pickAnother(pool, spotlight, done))
+    jumpTo('spotlight')
+  }
 
-  // Both are enabled by the viewport observer below, so neither costs a request
-  // until the student actually scrolls to it.
-  const people = usePeople({ enabled: peopleNear })
-  const saved = useSavedSidequests({ enabled: savedNear })
-
-  useEffect(() => {
-    window.scrollTo({ top: 0 })
-  }, [])
-
-  /* ── Below-the-fold sections announce themselves as they approach ───────── */
-
-  /**
-   * Mark a section "reached" once its top has come within `MARGIN` of the bottom
-   * of the viewport, and never un-mark it.
-   *
-   * Deliberately a *reach* test rather than an `IntersectionObserver`. An
-   * intersection test only reports what happens to be on screen when a frame is
-   * produced, so pressing End — or following a link to the bottom — skips every
-   * section in between and those sections silently never load. A reach test
-   * answers the question actually being asked: has the student got to this yet?
-   * If the section is anywhere above the fold line, they have.
-   *
-   * Discovery is absent on purpose: it is seeded from the overview, so it needs no
-   * request of its own and is not waiting on anything.
-   */
-  useEffect(() => {
-    if (!overview.data) return undefined
-
-    const pending = [
-      ['#sq-events', setEventsNear],
-      ['#sq-people', setPeopleNear],
-      ['#sq-circles', setCirclesNear],
-      ['#sq-saved', setSavedNear],
-    ]
-    let remaining = [...pending]
-    let frame = 0
-
-    const sweep = () => {
-      frame = 0
-      const line = window.innerHeight + 340
-      const next = []
-      for (const [selector, mark] of remaining) {
-        const node = document.querySelector(selector)
-        if (node && node.getBoundingClientRect().top < line) mark(true)
-        else next.push([selector, mark])
-      }
-      remaining = next
-      if (remaining.length === 0) {
-        window.removeEventListener('scroll', onScroll)
-        window.removeEventListener('resize', onScroll)
-      }
-    }
-
-    // rAF-throttled: a scroll gesture fires far more events than there are frames,
-    // and each sweep is a batched layout read.
-    function onScroll() {
-      if (frame) return
-      frame = window.requestAnimationFrame(sweep)
-    }
-
-    sweep()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [overview.data])
-
-  /* ── Lookup helpers ─────────────────────────────────────────────────────── */
-
-  const interestBySlug = useMemo(() => {
-    const map = new Map()
-    for (const interest of catalogue) map.set(interest.slug, interest)
-    return map
-  }, [catalogue])
-
-  const interestNameFor = useCallback(
-    (slug) => interestBySlug.get(slug)?.name ?? slug,
-    [interestBySlug],
-  )
-  const interestIconFor = useCallback(
-    (slug) => interestBySlug.get(slug)?.icon ?? 'sparkle',
-    [interestBySlug],
-  )
-
-  /* ── Changing what you are into ─────────────────────────────────────────── */
-
-  /**
-   * Every write re-reads the overview, because the shelf, the circles, the people
-   * counts and the discovery preview are all ranked on the server from the same
-   * selection. Patching them locally would mean reimplementing the ranking
-   * rules in the client, and the two would disagree the first time the weights
-   * changed.
-   */
-  const onAddInterests = useCallback(
-    async (ids) => {
-      const added = await add(ids)
-      setInterestRevision((n) => n + 1)
-      return added
-    },
-    [add],
-  )
-
-  const onRemoveInterest = useCallback(
-    async (id) => {
-      await remove(id)
-      setInterestRevision((n) => n + 1)
-    },
-    [remove],
-  )
-
-  /* ── "Surprise me" in the hero ──────────────────────────────────────────── */
-
-  /**
-   * The hero's button and the section's button are one action. It rolls a fresh
-   * card and then takes you there, so the label describes what happened rather
-   * than only where it went.
-   */
-  const onSurprise = useCallback(() => {
-    discover.shuffle()
-    document.getElementById('sq-discover')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    })
-  }, [discover])
-
-  const hasInterests = selected.length > 0
-
-  const onSave = useCallback(
-    (item) => {
-      saved.toggle(item).catch(() => {})
-    },
-    [saved],
-  )
-
-  /* ── Fatal: the overview itself failed, so there is no page ─────────────── */
-
-  if (overview.error && !overview.data) {
-    return (
-      <MotionConfig reducedMotion="user">
-        <main className="sq-page" id="top">
-          <Navbar />
-          <div className="sq-shell sq-shell--bare">
-            <SidequestsHero />
-            <ErrorState onRetry={overview.retry} what="Sidequests" />
-          </div>
-        </main>
-      </MotionConfig>
-    )
+  function renderCard(item, size = 'default') {
+    return <ContentCard key={item.id} item={item} size={size}
+      interestName={bySlug.get(item.interestSlug)?.name}
+      saved={saved.includes(item.id)} onSave={() => setSaved(toggleId(saved, item.id))}
+      done={done.includes(item.id)} onComplete={() => setDone(toggleId(done, item.id))} />
   }
 
   return (
+    <>
+      <div className="sq-intro">
+        <SidequestsHero onSurprise={surprise} onBrowse={() => jumpTo('activities')} />
+        <Section id="spotlight" eyebrow="Try something new"
+          title={spotlight === weekly ? 'Challenge of the week' : 'Your next sidequest'}
+          action={<button className="sq-btn sq-btn--ghost" onClick={surprise}>Shuffle</button>}>
+          {renderCard(spotlight, 'lead')}
+          {spotlight !== weekly && <button className="sq-return" onClick={() => setSpotlight(weekly)}>Back to this week’s challenge</button>}
+        </Section>
+      </div>
+      <Section id="activities" eyebrow="Your collection" title="Pick a break"
+        sub={tempSaved || tempDone || tempPicks ? 'Storage is blocked. Changes last until you reload.' : 'Your interests, saved ideas and progress stay in this browser.'}>
+        <details className="sq-picker">
+          <summary>Choose interests ({picks.length})</summary>
+          <InterestSelector catalogue={interests} selectedIds={new Set(picks)}
+            onToggle={id => {
+              const next = toggleId(picks, id)
+              setPicks(next)
+              setView(next.length ? 'My interests' : 'All')
+              setMinutes(0)
+              setLimit(6)
+            }} />
+        </details>
+        <div className="sq-filters" role="group" aria-label="Collection">
+          {Object.entries(views).map(([label, entries]) => (
+            <button key={label} aria-pressed={view === label}
+              className={view === label ? 'sq-filter sq-filter--on' : 'sq-filter'}
+              onClick={() => { setView(label); setLimit(6) }}>
+              {label} ({entries.length})
+            </button>
+          ))}
+          <select className="sq-filter" aria-label="Time available" value={minutes}
+            onChange={e => { setMinutes(Number(e.target.value)); setLimit(6) }}>
+            <option value="0">Any duration</option>
+            {[5, 10, 20, 45].map(n => <option value={n} key={n}>Up to {n} min</option>)}
+          </select>
+        </div>
+        <p className="sq-count" role="status">
+          {results.length ? `Showing ${Math.min(limit, results.length)} of ${results.length} ideas`
+            : !views[view].length ? {
+              Saved: 'Select Save on a card to keep it here.',
+              Completed: 'Mark an activity complete to see it here.',
+              'My interests': 'Choose an interest above to start your collection.',
+            }[view] : 'No matching activities. Try a longer break.'}
+        </p>
+        <div className="sq-card-grid">
+          {results.slice(0, limit).map(item => renderCard(item))}
+        </div>
+        {results.length > limit && <button className="sq-btn sq-btn--ghost sq-more" onClick={() => setLimit(limit + 6)}>Show more</button>}
+      </Section>
+      <SidequestsClosing />
+    </>
+  )
+}
+
+export default function SidequestsPage() {
+  const [catalogue, setCatalogue] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 12000)
+    let active = true
+    async function load() {
+      try {
+        const response = await fetch('/api/sidequests/activities', { signal: controller.signal })
+        if (!response.ok) throw new Error()
+        const data = await response.json()
+        if (!data.items?.length || !Array.isArray(data.interests)) throw new Error()
+        if (active) setCatalogue(data)
+      } catch {
+        if (active) setCatalogue(false)
+      } finally {
+        clearTimeout(timeout)
+      }
+    }
+    load()
+    return () => { active = false; clearTimeout(timeout); controller.abort() }
+  }, [attempt])
+
+  return (
     <MotionConfig reducedMotion="user">
-      <main className="sq-page" id="top">
+      <main className="sq-page">
         <Navbar />
-
         <div className="sq-shell">
-          <SidequestsHero onSurprise={onSurprise} />
-
-          {/* 2 ── Your Interests ─────────────────────────────────────────── */}
-          <Section
-            id="your-interests"
-            eyebrow="Your interests"
-            title="What are you into?"
-            sub="Your picks shape the recommendations below. Events, circles and people are examples. Saved choices can reset when the server restarts."
-          >
-            <InterestSelector
-              catalogue={catalogue}
-              selectedIds={selectedIds}
-              onAdd={onAddInterests}
-              onRemove={onRemoveInterest}
-              busy={savingInterests}
-              loading={overview.loading && catalogue.length === 0}
-            />
-          </Section>
-
-          {/* 3 ── For You ───────────────────────────────────────────────── */}
-          <Section {...copy.forYou} id="for-you" tone="tinted">
-            <ForYouShelf
-              items={overview.data?.forYou ?? []}
-              interestNameFor={interestNameFor}
-              loading={overview.loading}
-              error={overview.error}
-              onRetry={overview.retry}
-              hasInterests={hasInterests}
-              savedIds={saved.savedIds}
-              onSave={onSave}
-              saveBusyId={saved.busyId}
-            />
-          </Section>
-
-          {/* 4 ── Discover Something New ─────────────────────────────────── */}
-          <Section {...copy.discover} id="sq-discover">
-            <DiscoveryShelf
-              item={discover.item}
-              band={discover.band}
-              loading={discover.loading}
-              error={discover.error}
-              presses={discover.presses}
-              onShuffle={discover.shuffle}
-              interestNameFor={interestNameFor}
-              savedIds={saved.savedIds}
-              onSave={onSave}
-              saveBusyId={saved.busyId}
-            />
-          </Section>
-
-          {/* 5 ── Sidequest of the Week ──────────────────────────────────── */}
-          <Section {...copy.weekly} id="sq-week" tone="tinted">
-            <SidequestOfTheWeek
-              sidequest={weekly.sidequest}
-              completed={weekly.completed}
-              busy={weekly.busy}
-              error={weekly.error}
-              onToggle={weekly.toggle}
-              loading={overview.loading && !weekly.sidequest}
-            />
-          </Section>
-
-          {/* 6 ── Local discovery ────────────────────────────────────────── */}
-          <Section {...copy.events} id="sq-events">
-            <LocalEvents
-              visible={eventsNear}
-              interestSlugs={slugs}
-              hasInterests={hasInterests}
-              interestNameFor={interestNameFor}
-            />
-          </Section>
-
-          {/* 7 ── People with similar interests ──────────────────────────── */}
-          <Section {...copy.people} id="sq-people" tone="tinted">
-            <PeopleLikeYou
-              data={people.data ?? overview.data?.people ?? null}
-              loading={people.loading || overview.loading}
-              error={people.error ?? overview.error}
-              onRetry={people.error ? people.retry : overview.retry}
-            />
-          </Section>
-
-          {/* 8 ── Interest circles ────────────────────────────────────────── */}
-          <Section {...copy.circles} id="sq-circles">
-            <InterestCircles
-              visible={circlesNear}
-              seedCircles={overview.data?.circles ?? []}
-              interestNameFor={interestNameFor}
-              interestIconFor={interestIconFor}
-            />
-          </Section>
-
-          {/* 9 ── Save for later ─────────────────────────────────────────── */}
-          <Section {...copy.saved} id="sq-saved" tone="tinted">
-            <SavedForLater
-              items={saved.items}
-              loading={saved.loading}
-              error={saved.error}
-              onRetry={saved.retry}
-              onSave={onSave}
-              busyId={saved.busyId}
-              interestNameFor={interestNameFor}
-            />
-          </Section>
-
-          {/* 10 ── Closing ───────────────────────────────────────────────── */}
-          <SidequestsClosing />
+          {catalogue ? <Activities {...catalogue} /> : catalogue === null ?
+            <p className="sq-hero" role="status">Loading sidequests…</p> :
+            <div className="sq-hero" role="alert">
+              <p>We couldn’t load the activities. Check your connection and try again.</p>
+              <button className="sq-btn sq-btn--primary" onClick={() => { setCatalogue(null); setAttempt(attempt + 1) }}>Retry</button>
+            </div>}
         </div>
       </main>
     </MotionConfig>

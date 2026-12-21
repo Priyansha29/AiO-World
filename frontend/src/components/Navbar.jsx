@@ -1,8 +1,8 @@
+import ThemePicker from './ThemePicker'
 import { useEffect, useState } from 'react'
 import './Navbar.css'
 
 const links = [
-  { label: 'Subjects', href: '#/learn/subjects' },
   { label: 'Learn', href: '#/learn' },
   { label: 'Career', href: '#/career' },
   { label: 'Fun', href: '#/fun' },
@@ -38,6 +38,7 @@ function Navbar() {
         ))}
       </nav>
       <div className="navbar__auth">
+        <ThemePicker />
         <a className="navbar__login" href="#/focus">
           Soundscape
         </a>

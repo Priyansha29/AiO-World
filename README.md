@@ -23,10 +23,10 @@ Student life is scattered across LMS portals, PDFs, spreadsheets, and single-pur
 | Lane | Routes | What it handles |
 | :--- | :--- | :--- |
 | **Learn** | `#/learn/resources`, `#/learn/library`, `#/learn/subjects`, `#/learn/notes` | Searchable student directory, reading shelf, subject guides and personal study notes |
-| **Career** | `#/career`, `#/career/roadmaps`, `#/career/internships`, `#/career/resume` | Roadmaps, project briefs, interview practice, opportunity directories and resume tools |
+| **Career** | `#/career/placement-prep`, `#/career/roadmaps`, `#/career/internships`, `#/career/resume` | Roadmaps, project briefs, interview practice, opportunity directories and resume tools |
 | **Tools** | `#/tools`, `#/tools/:id` | Academic, career, networking and developer tools |
 | **Fun & Focus** | `#/fun`, `#/play/guess-who`, `#/focus` | Mood-based discovery catalog, Guess Who mini-game, and ambient day/night focus room (`ElsewhereHero` + Web Audio synthesizer) |
-| **Sidequests** | `#/sidequests` | Curated non-academic reads, hobbies, weekend events, and interest circles |
+| **Sidequests** | `#/sidequests` | Individual activities, time filters, weekly challenges and saved ideas |
 
 ---
 
@@ -131,7 +131,9 @@ The [student site](https://aio-world.vercel.app/) uses the `frontend` project ro
 
 After deploying, check [health through the frontend](https://aio-world.vercel.app/api/health), [Sidequests](https://aio-world.vercel.app/#/sidequests) and the [currency converter](https://aio-world.vercel.app/#/tools/currency-converter). The health URL should return JSON. Check both resume tools by opening each route directly and choosing a text PDF. The PDF reader and worker load in the browser when a file is selected.
 
-Sidequests events and circles are examples. The Sidequests repository stores selections in server memory, so a restart or another server instance can lose them. The student directory bookmarks and study notes use separate local browser storage.
+[Sidequests](https://aio-world.vercel.app/#/sidequests) reads the public catalogue from `GET /api/sidequests/activities`. The page stores interests, saves and completed activities in the browser. Legacy social endpoints remain available for compatibility. The new page does not use them.
+
+[Placement prep](https://aio-world.vercel.app/#/career/placement-prep) has DSA, SQL, system design and interview questions with hints and self-checks. Progress and the theme chosen via the palette button stay in the current browser. Clearing site data clears those preferences.
 
 ## Verification
 
