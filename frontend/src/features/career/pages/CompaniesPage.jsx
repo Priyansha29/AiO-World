@@ -21,7 +21,12 @@ const PAGE_SIZE = 75
 
 function resolveInitialCompany(initialCompany) {
   if (!initialCompany) return 'Google'
-  const decoded = decodeURIComponent(initialCompany).toLowerCase()
+  let decoded
+  try {
+    decoded = decodeURIComponent(initialCompany).toLowerCase()
+  } catch {
+    return 'Google'
+  }
   return ALL_COMPANIES.find((c) => c.toLowerCase() === decoded) || 'Google'
 }
 
@@ -54,6 +59,7 @@ export default function CompaniesPage({ initialCompany }) {
   useEffect(() => {
     const controller = new AbortController()
     let active = true
+    const timeout = setTimeout(() => controller.abort(), 15000)
 
     fetchCompanyProblems(company, timeframe, controller.signal)
       .then((rows) => {
@@ -61,15 +67,19 @@ export default function CompaniesPage({ initialCompany }) {
         setFetchState({ key: activeKey, problems: rows, error: '' })
       })
       .catch((err) => {
-        if (!active || err.name === 'AbortError') return
+        if (!active) return
         setFetchState({
           key: activeKey,
           problems: [],
-          error: err.message || 'Unable to load LeetCode problems right now.',
+          error: controller.signal.aborted
+            ? 'The problem list took too long to load. Try again or choose another company.'
+            : err.message || 'Unable to load LeetCode problems right now.',
         })
       })
+      .finally(() => clearTimeout(timeout))
 
     return () => {
+      clearTimeout(timeout)
       active = false
       controller.abort()
     }

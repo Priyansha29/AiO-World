@@ -102,14 +102,14 @@ function CurrencyConverter() {
     loadRates()
   }, [loadRates])
 
+  const sameCurrency = from === to
   useEffect(() => {
-    if (from === to) return
+    if (sameCurrency || rates) return
     const timerId = setTimeout(startFetch, 0)
     return () => clearTimeout(timerId)
-  }, [from, to, startFetch])
+  }, [sameCurrency, rates, startFetch])
 
   const parsed = parseAmount(amount)
-  const sameCurrency = from === to
   const pairRate = sameCurrency ? 1 : rateFor(from, to, rates?.rates)
   const rateMissing = !sameCurrency && !pairRate && rates != null
   const converted = parsed.ok && pairRate != null ? convertAmount(parsed.value, from, to, rates?.rates) : null
@@ -220,7 +220,8 @@ function CurrencyConverter() {
         <button
           type="button"
           className="tool-btn tool-btn--primary"
-          aria-busy={fetching}
+          disabled={fetching && !sameCurrency}
+          aria-busy={fetching && !sameCurrency}
           onClick={convert}
         >
           Convert
@@ -239,7 +240,7 @@ function CurrencyConverter() {
         </div>
         {status.message && <p className="tool-result__note">{status.message}</p>}
 
-        {converted != null && pairRate != null && !ratesError && (
+        {converted != null && pairRate != null && (!ratesError || sameCurrency) && (
           <>
             <div className="ccur-quote">
               <span className="json-controls__label">Converted amount</span>
@@ -297,7 +298,7 @@ function CurrencyConverter() {
           </>
         )}
 
-        {ratesError && (
+        {ratesError && !sameCurrency && (
           <div className="ccur-error">
             <p className="tool-result__note">{errorMessage(ratesError)}</p>
             <button type="button" className="tool-btn tool-btn--primary" onClick={convert}>

@@ -30,7 +30,7 @@ export async function fetchCompanyProblems(company, timeframeKey, signal) {
   }
 
   const cached = readSessionCache(cacheKey)
-  if (cached) {
+  if (Array.isArray(cached) && cached.length) {
     memoryCache.set(cacheKey, cached)
     return cached
   }
@@ -43,6 +43,7 @@ export async function fetchCompanyProblems(company, timeframeKey, signal) {
 
   const text = await response.text()
   const problems = parseCompanyCsv(text)
+  if (!problems.length) throw new Error('No problems returned. Try another time period.')
   memoryCache.set(cacheKey, problems)
   writeSessionCache(cacheKey, problems)
   return problems

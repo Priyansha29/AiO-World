@@ -8,7 +8,23 @@
     <title>AiO World — What do you want to do today?</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div role="status" style="padding: 3rem 1.25rem; text-align: center">
+        <p id="loading-message">Loading AiO World…</p>
+        <noscript>Enable JavaScript to use the student tools.</noscript>
+        <button id="reload-app" hidden style="margin-top: 1rem; text-decoration: underline">Reload page</button>
+      </div>
+    </div>
+    <script>
+      // Remain usable even if the initial application bundle cannot load.
+      setTimeout(() => {
+        const retry = document.getElementById('reload-app')
+        if (!retry) return
+        document.getElementById('loading-message').textContent = 'AiO World is taking longer than usual. Check your connection.'
+        retry.hidden = false
+        retry.onclick = () => location.reload()
+      }, 8000)
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

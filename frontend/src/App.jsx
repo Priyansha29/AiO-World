@@ -1,4 +1,6 @@
 import { lazy, Suspense } from 'react'
+import ToolsPage from './features/tools/pages/ToolsPage'
+import PageBoundary, { LoadingPage } from './router/PageBoundary'
 import Home from './pages/Home'
 import FunPage from './features/play/pages/FunPage'
 import AllWebsitesPage from './features/play/pages/AllWebsitesPage'
@@ -21,7 +23,6 @@ const AtsScannerPage = lazy(() => import('./features/career/pages/AtsScannerPage
 const ResumeRoosterPage = lazy(() => import('./features/career/pages/ResumeRoosterPage'))
 const PlacementPage = lazy(() => import('./features/career/pages/PlacementPage'))
 const CompaniesPage = lazy(() => import('./features/career/pages/CompaniesPage'))
-const ToolsPage = lazy(() => import('./features/tools/pages/ToolsPage'))
 const ToolPage = lazy(() => import('./features/tools/pages/ToolPage'))
 const CareerPage = lazy(() => import('./features/career/pages/CareerPage'))
 const ResourcePage = lazy(() => import('./features/resources/ResourcePage'))
@@ -75,9 +76,11 @@ function App() {
   return (
     <>
       <CursorTrail />
-      <Suspense fallback={<p className="pf-shell" role="status">Loading…</p>}>
-        {renderRoute(route)}
-      </Suspense>
+      <PageBoundary key={route}>
+        <Suspense fallback={<LoadingPage />}>
+          {renderRoute(route)}
+        </Suspense>
+      </PageBoundary>
     </>
   )
 }
