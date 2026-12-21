@@ -1,51 +1,19 @@
 import { useState } from 'react'
 import Navbar from '../../../components/Navbar'
 import PlatformNav from '../../../components/platform/PlatformNav'
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
+import { useResumeInput } from '../services/use-resume-input'
+import '../resume.css'
 import { ROOSTER_MODES, roastResume } from '../domain/rooster-rules'
+import { analyzeResume } from '../domain/ats-scanner'
 import { loadResume } from '../domain/resume-data'
 
-const pdfjsWorker = new URL('pdfjs-dist/legacy/build/pdf.worker.mjs', import.meta.url)
-try { getDocument({ data: new Uint8Array(), worker: pdfjsWorker }) } catch {}
-
 export default function ResumeRoosterPage() {
-  const [resumeText, setResumeText] = useState('')
+  const {
+    resumeText, replaceText, file, error, setError, loading, result, setResult,
+    onFileChange,
+  } = useResumeInput()
   const [jdText, setJdText] = useState('')
   const [mode, setMode] = useState('friendly')
-  const [file, setFile] = useState(null)
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState(null)
-
-  const extractFromFile = async (f) => {
-    if (!f) return
-    setError('')
-    if (f.type !== 'application/pdf') {
-      setError('Only PDF files are supported.')
-      return
-    }
-    if (f.size > 5 * 1024 * 1024) {
-      setError('File size exceeds 5MB.')
-      return
-    }
-    setFile(f)
-    setLoading(true)
-    try {
-      const buf = await f.arrayBuffer()
-      const pdf = await getDocument({ data: buf, disableWorker: true }).promise
-      let text = ''
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i)
-        const content = await page.getTextContent()
-        text += content.items.map((it) => it.str).join(' ') + '\n'
-      }
-      setResumeText(text)
-      setLoading(false)
-    } catch {
-      setLoading(false)
-      setError('Failed to extract text from PDF. Try pasting text manually.')
-    }
-  }
 
   const useBuilderData = () => {
     const rb = loadResume()
@@ -57,7 +25,11 @@ export default function ResumeRoosterPage() {
     rb.projects.forEach((p) => { text += `Project: ${p.name}\n${p.description}\nTech: ${p.technologies}\n` })
     if (rb.skills.technical) text += 'Skills: ' + rb.skills.technical + ' ' + rb.skills.tools + ' ' + rb.skills.other + '\n'
     rb.certifications.forEach((c) => { text += `Certification: ${c.name} ${c.issuer} ${c.date}\n` })
-    setResumeText(text)
+    if (!text.trim()) {
+      setError('Your Resume Builder is empty. Add your details there or paste your resume here.')
+      return
+    }
+    replaceText(text)
   }
 
   const roast = () => {
@@ -66,19 +38,17 @@ export default function ResumeRoosterPage() {
       setError('Insufficient resume text to roast. Upload PDF, paste text, or use Resume Builder data.')
       return
     }
-    setResult(roastResume(resumeText, mode))
+    const { details } = analyzeResume(resumeText, jdText)
+    setResult({ ...roastResume(resumeText, mode), details })
   }
 
   const reset = () => {
-    setResumeText('')
+    replaceText('')
     setJdText('')
-    setFile(null)
-    setError('')
-    setResult(null)
   }
 
   return (
-    <main className="rb-page" id="top">
+    <main className="rb-page rb-review" id="top">
       <Navbar />
       <div className="rb-shell">
         <header className="rb-hero">
@@ -94,7 +64,7 @@ export default function ResumeRoosterPage() {
               <h2 className="rb-section__title">Roast Mode</h2>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {ROOSTER_MODES.map((m) => (
-                  <button key={m.id} className={`rb-btn ${mode === m.id ? 'rb-btn--primary' : ''}`} onClick={() => setMode(m.id)}>{m.label}</button>
+                  <button key={m.id} className={`rb-btn ${mode === m.id ? 'rb-btn--primary' : ''}`} onClick={() => { setMode(m.id); setResult(null) }}>{m.label}</button>
                 ))}
               </div>
               <p className="rb-help" style={{ marginTop: '0.5rem' }}>Mode changes tone, not facts.</p>
@@ -103,7 +73,7 @@ export default function ResumeRoosterPage() {
             <section className="rb-section">
               <h2 className="rb-section__title">Resume Input</h2>
               <div className="rb-card" style={{ padding: '1.25rem' }}>
-                <input id="rr-file" type="file" accept="application/pdf" onChange={(e) => extractFromFile(e.target.files[0])} style={{ display: 'none' }} />
+                <input id="rr-file" type="file" accept="application/pdf" onChange={onFileChange} className="rb-file" aria-label="Choose resume PDF" />
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <label htmlFor="rr-file" className="rb-btn rb-btn--primary" style={{ cursor: 'pointer' }}>Upload PDF</label>
                   <button className="rb-btn" onClick={useBuilderData}>Use Resume Builder Data</button>
@@ -114,29 +84,36 @@ export default function ResumeRoosterPage() {
               </div>
               <div className="rb-field" style={{ marginTop: '1rem' }}>
                 <label className="rb-field__label">Paste resume text</label>
-                <textarea className="rb-textarea" rows={6} value={resumeText} onChange={(e) => setResumeText(e.target.value)} />
+                <textarea className="rb-textarea" rows={6} value={resumeText} aria-label="Resume text" onChange={(e) => replaceText(e.target.value)} />
               </div>
             </section>
 
             <section className="rb-section">
               <h2 className="rb-section__title">Job Description (optional)</h2>
-              <textarea className="rb-textarea" rows={4} value={jdText} onChange={(e) => setJdText(e.target.value)} placeholder="Helps with relevant feedback..." />
+              <textarea className="rb-textarea" rows={4} value={jdText} aria-label="Job description" onChange={(e) => { setJdText(e.target.value); setResult(null) }} placeholder="Paste a job description to compare keywords…" />
             </section>
 
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <button className="rb-btn rb-btn--primary" onClick={roast} disabled={loading}>Roast My Resume</button>
               <button className="rb-btn rb-btn--ghost" onClick={reset}>Start Over</button>
             </div>
-            {error && <p className="rb-help" style={{ color: 'var(--accent)', marginTop: '0.75rem' }}>{error}</p>}
+            {error && <p role="alert" className="rb-help" style={{ color: 'var(--accent)', marginTop: '0.75rem' }}>{error}</p>}
           </div>
 
-          <div className="rb-preview-pane">
+          <div className="rb-preview-pane" aria-live="polite">
             <div className="rb-preview" style={{ padding: '1.5rem' }}>
               <h2 style={{ margin: '0 0 0.5rem' }}>Rooster Verdict</h2>
               {result ? (
                 <>
                   <p style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0 0 0.75rem' }}>{result.verdict}</p>
                   <p className="rb-help" style={{ marginBottom: '1rem' }}>Roast Rating: {result.rating}/10 (Mode: {ROOSTER_MODES.find(m => m.id === mode)?.label})</p>
+                  {result.details.hasJD && (
+                    <div className="rb-card">
+                      <strong>Job description keywords</strong>
+                      <p>Found in your resume — {result.details.foundKeywords.join(', ') || 'No matches'}</p>
+                      <p>Check for relevant experience — {result.details.missingKeywords.join(', ') || 'All matched'}</p>
+                    </div>
+                  )}
                   {result.roasts.map((r, i) => (
                     <div key={i} className="rb-card" style={{ marginBottom: '0.75rem' }}>
                       <strong style={{ color: 'var(--accent)' }}>Rooster says:</strong>

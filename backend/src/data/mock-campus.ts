@@ -1,9 +1,6 @@
 /**
- * DEMO DATA — fictional campuses and sample campus information.
- *
- * Everything below is invented for development. No real institution is
- * represented. This dataset is swapped for real college data via the data
- * layer; the API contract (see `domain/campus.ts`) stays unchanged.
+ * The directory includes the Pune IDs used by the Campus picker, alongside
+ * fictional development campuses. All announcements are sample data.
  */
 
 import {
@@ -23,6 +20,48 @@ const hoursAgo = (h: number): string => minutesAgo(h * 60);
 const daysAgo = (d: number): string => hoursAgo(d * 24);
 
 export const MOCK_COLLEGES: College[] = [
+  {
+    id: "col-coep",
+    name: "College of Engineering Pune",
+    abbreviation: "COEP",
+    city: "Pune",
+    state: "Maharashtra",
+  },
+  {
+    id: "col-vit",
+    name: "Vishwakarma Institute of Technology",
+    abbreviation: "VIT",
+    city: "Pune",
+    state: "Maharashtra",
+  },
+  {
+    id: "col-pict",
+    name: "Pune Institute of Computer Technology",
+    abbreviation: "PICT",
+    city: "Pune",
+    state: "Maharashtra",
+  },
+  {
+    id: "col-sit",
+    name: "Symbiosis Institute of Technology",
+    abbreviation: "SIT",
+    city: "Pune",
+    state: "Maharashtra",
+  },
+  {
+    id: "col-pccoe",
+    name: "Pimpri Chinchwad College of Engineering",
+    abbreviation: "PCCOE",
+    city: "Pune",
+    state: "Maharashtra",
+  },
+  {
+    id: "col-mitwpu",
+    name: "MIT World Peace University",
+    abbreviation: "MWPU",
+    city: "Pune",
+    state: "Maharashtra",
+  },
   {
     id: "col-ait",
     name: "Amberfield Institute of Technology",
