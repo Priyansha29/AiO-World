@@ -146,6 +146,7 @@ export const SECTION_ICONS = {
   ),
 }
 
+SECTION_ICONS['placement-prep'] = SECTION_ICONS.interviews
 SECTION_ICONS.playlists = SECTION_ICONS.courses
 SECTION_ICONS.certificates = SECTION_ICONS.certifications
 
@@ -186,6 +187,7 @@ export const PLATFORMS = [
     tagline: 'Explore roles, practise for interviews and find opportunities to put your skills to work.',
     sections: [
       career('roadmaps', 'Fifteen career paths and tech tracks, stage by stage.', 'Roadmaps'),
+      career('placement-prep', 'Try coding, SQL, system design and interview questions with hints and self-checks.', 'Placement prep'),
       career('interviews', 'Prepare examples and rehearse common questions for your next interview.'),
       career('hiring-insights', 'Compare job requirements with your skills and try a sample task.'),
       career('companies', 'Browse coding practice questions by company.', 'Companies'),

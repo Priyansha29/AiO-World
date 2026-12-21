@@ -603,3 +603,13 @@ export {
   uncompleteWeekly,
   unsaveContent,
 };
+
+// Shared catalogue only. Picks, bookmarks and progress stay in the browser.
+export function getActivities(_req: Request, res: Response): void {
+  const repository = getSidequestsRepository();
+  const groupOnly = new Set(["sq-football-fiveaside", "sq-game-coop-games"]);
+  const items = repository.listContent().filter(
+    (item) => item.type !== "event_reference" && !groupOnly.has(item.id),
+  );
+  res.json({ interests: listInterests(repository), items });
+}

@@ -42,6 +42,7 @@ export default function Section({
     <section
       className={`sq-section sq-section--${tone}`}
       id={id}
+      tabIndex={-1}
       aria-labelledby={`${id}-title`}
     >
       <motion.header

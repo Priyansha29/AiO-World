@@ -1,6 +1,6 @@
 .footer {
   margin-top: auto;
-  border-top: 1px solid rgba(245, 243, 236, 0.12);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
   background: var(--bg-soft);
 }
 
@@ -19,13 +19,13 @@
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: rgba(245, 243, 236, 0.85);
+  color: color-mix(in srgb, var(--ink) 85%, transparent);
   width: fit-content;
   transition: color 0.25s ease;
 }
 
 .footer__brand:hover {
-  color: #f5f3ec;
+  color: var(--ink);
 }
 
 .footer__mark {
@@ -34,9 +34,9 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: rgba(245, 243, 236, 0.12);
-  border: 1px solid rgba(245, 243, 236, 0.24);
-  color: #f5f3ec;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  color: var(--ink);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.02em;
@@ -45,8 +45,8 @@
 
 .footer__brand:hover .footer__mark {
   transform: scale(1.06);
-  background: #f5f3ec;
-  color: #0a0d08;
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .footer__name {

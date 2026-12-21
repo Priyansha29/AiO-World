@@ -49,3 +49,14 @@ test('interest changes are atomic and isolated between anonymous visitors', asyn
   assert.equal((await fetch(path + '/int-running', { method: 'DELETE', headers })).status, 200)
   assert.deepEqual(await selected(), [])
 })
+
+test('solo catalogue covers every interest without social data or a visitor ID', async () => {
+  const response = await fetch(base + '/api/sidequests/activities')
+  assert.equal(response.status, 200)
+  const data = await response.json()
+  assert.deepEqual(Object.keys(data).sort(), ['interests', 'items'])
+  assert.equal(new Set(data.items.map(item => item.id)).size, data.items.length)
+  assert.deepEqual(new Set(data.items.map(item => item.interestSlug)), new Set(data.interests.map(i => i.slug)))
+  assert.ok(data.items.every(i => i.type !== 'event_reference' && !i.tags.includes('multiplayer')))
+  assert.ok(data.items.some(i => i.type === 'challenge' && i.steps?.length))
+})

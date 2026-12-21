@@ -15,7 +15,7 @@
 }
 
 .lc-hero__eyebrow {
-  color: rgba(245, 243, 236, 0.68);
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.28em;
@@ -51,7 +51,7 @@
 .lc-panel {
   margin-top: 1.5rem;
   padding: 1.25rem;
-  background: rgba(245, 243, 236, 0.045);
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--border);
@@ -90,7 +90,7 @@
   height: 40px;
   padding: 0 0.9rem;
   border-radius: 999px;
-  background: rgba(245, 243, 236, 0.07);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
   border: 1px solid var(--border);
   color: var(--ink);
   font-size: 0.9rem;
@@ -104,7 +104,7 @@
 
 .lc-input:focus {
   border-color: var(--border-strong);
-  background: rgba(245, 243, 236, 0.1);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .lc-company-strip {
@@ -123,15 +123,15 @@
   padding: 0.38rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(245, 243, 236, 0.05);
-  color: rgba(245, 243, 236, 0.84);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: color-mix(in srgb, var(--ink) 84%, transparent);
   font-size: 0.84rem;
   font-weight: 500;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .lc-chip:hover {
-  background: rgba(245, 243, 236, 0.12);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
   border-color: var(--border-strong);
   color: var(--ink);
 }
@@ -143,7 +143,7 @@
 }
 
 .lc-chip--active:hover {
-  background: #ffffff;
+  background: var(--accent);
   color: var(--accent-ink);
 }
 
@@ -195,7 +195,7 @@
   padding: 0.85rem 1rem;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background: rgba(245, 243, 236, 0.04);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -216,22 +216,22 @@
 }
 
 .lc-stat__value--easy {
-  color: #8fd69b;
+  color: var(--lc-success, #8fd69b);
 }
 
 .lc-stat__value--medium {
-  color: #e8b88a;
+  color: var(--peach);
 }
 
 .lc-stat__value--hard {
-  color: #f29489;
+  color: var(--coral);
 }
 
 .lc-progress-bar {
   margin-top: 0.35rem;
   height: 5px;
   border-radius: 999px;
-  background: rgba(245, 243, 236, 0.12);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
   overflow: hidden;
 }
 
@@ -256,7 +256,7 @@
   height: 40px;
   padding: 0 0.85rem;
   border-radius: 999px;
-  background: #171c15;
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--ink);
   font-size: 0.86rem;
@@ -279,7 +279,7 @@
   margin-top: 1.25rem;
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: rgba(245, 243, 236, 0.035);
+  background: color-mix(in srgb, var(--ink) 3.5%, transparent);
   overflow: hidden;
 }
 
@@ -299,11 +299,11 @@
   letter-spacing: 0.1em;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
-  background: rgba(245, 243, 236, 0.03);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
 }
 
 .lc-row {
-  border-bottom: 1px solid rgba(245, 243, 236, 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
   transition: background 0.18s ease;
 }
 
@@ -312,7 +312,7 @@
 }
 
 .lc-row:hover {
-  background: rgba(245, 243, 236, 0.055);
+  background: color-mix(in srgb, var(--ink) 5.5%, transparent);
 }
 
 .lc-row--solved {
@@ -335,7 +335,7 @@
 
 .lc-check--done {
   background: #8fd69b;
-  border-color: #8fd69b;
+  border-color: var(--lc-success, #8fd69b);
 }
 
 .lc-problem-link {
@@ -354,7 +354,7 @@
 }
 
 .lc-row--solved .lc-problem-link {
-  color: rgba(245, 243, 236, 0.68);
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
 }
 
 .lc-badge {
@@ -371,19 +371,19 @@
 
 .lc-badge--easy {
   background: rgba(143, 214, 155, 0.14);
-  color: #8fd69b;
+  color: var(--lc-success, #8fd69b);
   border: 1px solid rgba(143, 214, 155, 0.3);
 }
 
 .lc-badge--medium {
   background: rgba(232, 184, 138, 0.14);
-  color: #e8b88a;
+  color: var(--peach);
   border: 1px solid rgba(232, 184, 138, 0.3);
 }
 
 .lc-badge--hard {
   background: rgba(242, 148, 137, 0.14);
-  color: #f29489;
+  color: var(--coral);
   border: 1px solid rgba(242, 148, 137, 0.3);
 }
 
@@ -400,7 +400,7 @@
   flex: 1;
   height: 5px;
   border-radius: 999px;
-  background: rgba(245, 243, 236, 0.12);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
   overflow: hidden;
 }
 
@@ -425,15 +425,15 @@
 .lc-topic-btn {
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(245, 243, 236, 0.12);
-  background: rgba(245, 243, 236, 0.05);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
   color: var(--muted);
   font-size: 0.72rem;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .lc-topic-btn:hover {
-  background: rgba(245, 243, 236, 0.14);
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
   color: var(--ink);
   border-color: var(--border-strong);
 }
@@ -491,3 +491,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+[data-theme="Paper"] { --lc-success: #196043; }

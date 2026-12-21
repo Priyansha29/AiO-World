@@ -63,6 +63,84 @@ function content(
 }
 
 export const SEED_CONTENT: SidequestContent[] = [
+  content(
+    "sq-design-timetable",
+    "Give your timetable a five-minute makeover",
+    "Sketch a version of tomorrow’s schedule you can read at a glance on your lock screen.",
+    {
+      type: "challenge", category: "create", interestSlug: "design", duration: "5 min",
+      steps: [
+        "Write just the start time, room and short name of each class.",
+        "Align the times in one column. Leave a gap wherever you have a break.",
+        "Highlight the one room change you are most likely to forget. Check the result at phone size.",
+      ],
+    },
+  ),
+  content(
+    "sq-foottouches",
+    "A two-marker dribbling drill",
+    "Two shoes make a tiny slalom course for a football. Try keeping control with your weaker foot.",
+    {
+      type: "challenge", category: "move", interestSlug: "football", duration: "10 min",
+      steps: [
+        "Put two markers a few strides apart on a clear, level patch of ground.",
+        "Walk the ball in a figure eight using small touches. Switch feet at the middle.",
+        "Count clean laps in a minute, then try again starting with your other foot.",
+      ],
+    },
+  ),
+  content(
+    "sq-fashion-colour",
+    "Build three outfits around one shirt",
+    "Make a tiny lookbook from clothes you already own.",
+    {
+      type: "challenge", category: "create", interestSlug: "fashion", duration: "10 min",
+      steps: [
+        "Lay out a favourite shirt and a pair of trousers. Take a photo.",
+        "Try one outfit with a contrasting layer and another with similar colours throughout.",
+        "Save your favourite combination for the next early lecture.",
+      ],
+    },
+  ),
+  content(
+    "sq-game-level",
+    "Draw a level that teaches itself",
+    "Design a puzzle on a square of paper. Can the first move teach the player the only rule?",
+    {
+      type: "challenge", category: "unwind", interestSlug: "gaming", duration: "15 min",
+      steps: [
+        "Draw a six-by-six board, a start, an exit and three walls.",
+        "Slide a coin horizontally or vertically. It only stops at an edge or a wall.",
+        "Play from the start. Move a wall until the exit takes at least four slides to reach.",
+      ],
+    },
+  ),
+  content(
+    "sq-photo-colour",
+    "Find a colour hiding in plain sight",
+    "Make a photo triptych with three objects that share a single colour.",
+    {
+      type: "challenge", category: "create", interestSlug: "photography", duration: "5 min",
+      steps: [
+        "Choose one colour from something on your desk.",
+        "Photograph it in three objects, using a different angle each time.",
+        "Crop the shots square and line them up from lightest to darkest.",
+      ],
+    },
+  ),
+  content(
+    "sq-writing-micro",
+    "Tell a story in exactly 50 words",
+    "Start with a lost key and finish with an unexpected discovery.",
+    {
+      type: "challenge", category: "create", interestSlug: "writing", duration: "10 min",
+      steps: [
+        "Write the ending first, then explain how the key went missing.",
+        "Cut any detail the reader can already infer. Count the words again.",
+        "Read your 50 words aloud. Swap one vague verb for a more precise one.",
+      ],
+    },
+  ),
   /* ── Running ─────────────────────────────────────────────────────────── */
   content(
     "sq-run-first-5k",

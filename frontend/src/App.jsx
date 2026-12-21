@@ -19,6 +19,7 @@ const SubjectsPage = lazy(() => import('./features/learn/subjects/pages/Subjects
 const ResumeBuilderPage = lazy(() => import('./features/career/pages/ResumeBuilderPage'))
 const AtsScannerPage = lazy(() => import('./features/career/pages/AtsScannerPage'))
 const ResumeRoosterPage = lazy(() => import('./features/career/pages/ResumeRoosterPage'))
+const PlacementPage = lazy(() => import('./features/career/pages/PlacementPage'))
 const CompaniesPage = lazy(() => import('./features/career/pages/CompaniesPage'))
 const ToolsPage = lazy(() => import('./features/tools/pages/ToolsPage'))
 const ToolPage = lazy(() => import('./features/tools/pages/ToolPage'))
@@ -54,6 +55,7 @@ function renderRoute(route) {
   if (route === '/career/resume') return <ResumeBuilderPage />
   if (route === '/career/ats-scanner') return <AtsScannerPage />
   if (route === '/career/resume-rooster') return <ResumeRoosterPage />
+  if (route === '/career/placement-prep') return <PlacementPage />
   if (route === '/career/companies') return <CompaniesPage key="companies-root" />
   if (companyMatch) return <CompaniesPage key={`company-${companyMatch[1]}`} initialCompany={companyMatch[1]} />
   if (route === '/career/roadmaps') return <CareerPage />

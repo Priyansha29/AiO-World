@@ -1,5 +1,6 @@
 "use client"
 
+import ThemePicker from "../ThemePicker"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 
 /**
@@ -417,7 +418,8 @@ export default function ElsewhereHero({
         style={{
           position: "absolute",
           inset: 0,
-          background:
+          backgroundColor: "var(--hero-tint, transparent)",
+          backgroundImage:
             "linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.16) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.34))",
           pointerEvents: "none",
         }}
@@ -435,11 +437,14 @@ export default function ElsewhereHero({
             </a>
           ))}
         </nav>
-        {navCta && (
-          <a href={navCta.href} className="ew-glass ew-pill ew-small">
-            {navCta.label}
-          </a>
-        )}
+        <div className="ew-actions">
+          <ThemePicker />
+          {navCta && (
+            <a href={navCta.href} className="ew-glass ew-pill ew-small">
+              {navCta.label}
+            </a>
+          )}
+        </div>
       </header>
 
       {/* HEADLINE */}
@@ -582,13 +587,14 @@ const css = `
 .ew-pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;transition:transform .25s ease,background .3s ease,border-color .3s ease}
 .ew-pill:active{transform:scale(.97)}
 .ew-small{height:38px;padding:0 16px;font-size:13px}
-.ew-primary{background:#f5f3ec;color:#0a0d08;border:1px solid #f5f3ec}
-.ew-primary:hover{background:#fff}
+.ew-actions{display:flex;align-items:center;gap:10px}
+.ew-primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+.ew-primary:hover{filter:brightness(1.1)}
 .ew-glass{color:#f5f3ec;border:1px solid rgba(245,243,236,.22);background:rgba(245,243,236,.10);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 .ew-glass:hover{background:rgba(245,243,236,.18);border-color:rgba(245,243,236,.34)}
 .ew-hint{font-size:13px;color:rgba(245,243,236,.7);white-space:nowrap;animation:ew-pulse 2.4s ease-in-out infinite}
 @keyframes ew-pulse{0%,100%{opacity:.45}50%{opacity:.9}}
 .ew-nav a:focus-visible,.ew-pill:focus-visible{outline:2px solid #f5f3ec;outline-offset:3px}
-@media (max-width:720px){.ew-links{display:none}.ew-hint{display:none}}
+@media (max-width:840px){.ew-links{display:none}.ew-hint{display:none}}
 @media (prefers-reduced-motion:reduce){.ew-copy > *{transition:none!important;opacity:1!important;transform:none!important}.ew-hint{animation:none}.ew-link::after,.ew-pill{transition:none}}
 `

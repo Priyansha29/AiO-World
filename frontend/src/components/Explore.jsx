@@ -7,7 +7,6 @@ const EXPLORE = [
     ...LEARN,
     items: [
       { label: 'Student resources', desc: 'Textbooks, scholarships, research and study tools', href: '#/learn/resources' },
-      { label: 'Browse subjects', desc: 'Revision notes, self-checks and video lessons', href: '#/learn/subjects' },
       { label: 'Free certificates', desc: 'Find courses with a free completion certificate', href: '#/learn/certificates' },
       { label: 'Video playlists', desc: 'Watch full lessons in English or Hindi', href: '#/learn/playlists' },
       { label: 'DSA practice', desc: 'Visualise algorithms and solve problems', href: '#/learn/dsa' },
@@ -17,6 +16,7 @@ const EXPLORE = [
   {
     ...CAREER,
     items: [
+      { label: 'Placement prep', desc: 'Practise coding, SQL, system design and interviews', href: '#/career/placement-prep' },
       { label: 'Company-wise LeetCode', desc: 'Real interview questions across 470 companies', href: '#/career/companies' },
       { label: 'Software Engineer', desc: 'Full-stack from first tag to shipped portfolio', href: '#/career/roadmaps/full-stack' },
       { label: 'Interview practice', desc: 'Rehearse common questions and prepare examples', href: '#/career/interviews' },
