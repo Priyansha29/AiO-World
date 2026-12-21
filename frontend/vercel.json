@@ -4,6 +4,21 @@
     {
       "source": "/api/:path*",
       "destination": "https://ai-o-world-i11n.vercel.app/api/:path*"
+    },
+    {
+      "source": "/:section(tools|learn|career|fun|sidequests|focus|play|soundscape|elsewhere|demo|campus|setup)/:path*",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ]
 }

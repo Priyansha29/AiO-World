@@ -312,6 +312,14 @@ export default function ElsewhereHero({
   const engineRef = useRef<ReturnType<typeof createAmbientEngine> | null>(null)
 
   const [isNight, setIsNight] = useState(false)
+  // Avoid fetching and decoding both full-screen videos on first load.
+  useEffect(() => {
+    const current = isNight ? nightVideoRef.current : dayVideoRef.current
+    const other = isNight ? dayVideoRef.current : nightVideoRef.current
+    other?.pause()
+    current?.play().catch(() => {}) // The background still works if autoplay is blocked.
+  }, [isNight])
+
   const [muted, setMuted] = useState(true)
   const [shown, setShown] = useState(false)
 
@@ -391,11 +399,10 @@ export default function ElsewhereHero({
       <video
         ref={dayVideoRef}
         src={daySrc}
-        autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         style={{ ...videoStyle, objectPosition, opacity: isNight ? 0 : 1 }}
       />
@@ -404,11 +411,10 @@ export default function ElsewhereHero({
       <video
         ref={nightVideoRef}
         src={nightSrc}
-        autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         style={{ ...videoStyle, objectPosition, opacity: isNight ? 1 : 0 }}
       />

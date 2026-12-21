@@ -21,25 +21,16 @@ export async function fetchRates({ signal } = {}) {
   const onExternalAbort = () => controller.abort()
   signal?.addEventListener('abort', onExternalAbort)
 
-  let response
+  let payload
   try {
-    response = await fetch(`${BASE}/rates?base=USD`, { signal: controller.signal })
+    const response = await fetch(`${BASE}/rates?base=USD`, { signal: controller.signal })
+    if (!response.ok) throw new CurrencyApiError('unavailable', 'Exchange rates are temporarily unavailable.')
+    payload = await response.json()
   } catch (error) {
     throw toApiError(error)
   } finally {
     clearTimeout(timer)
     signal?.removeEventListener('abort', onExternalAbort)
-  }
-
-  if (!response.ok) {
-    throw new CurrencyApiError('unavailable', 'Exchange rates are temporarily unavailable.')
-  }
-
-  let payload = null
-  try {
-    payload = await response.json()
-  } catch {
-    throw new CurrencyApiError('unavailable', 'Exchange rates are temporarily unavailable.')
   }
 
   if (
