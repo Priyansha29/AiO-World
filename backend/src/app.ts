@@ -10,12 +10,28 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get("/", (_req, res) => {
+  res.json({
+    service: "AiO World API",
+    status: "ok",
+    website: "https://aio-world.vercel.app/",
+    health: "/api/health",
+  });
+});
+
 app.get("/api/health", (_req, res: Response) => {
   res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
 app.use("/api", collegesRouter);
 app.use("/api", currencyRouter);
+// The same URL can return different picks and bookmarks for each browser.
+app.use("/api/sidequests", (_req, res, next) => {
+  res.set("Cache-Control", "private, no-store");
+  res.vary("X-Aioworld-User");
+  res.vary("X-Aioworld-College");
+  next();
+});
 app.use("/api", sidequestsRouter);
 
 /**

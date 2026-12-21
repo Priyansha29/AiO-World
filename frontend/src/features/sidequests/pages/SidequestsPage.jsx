@@ -270,7 +270,7 @@ export default function SidequestsPage() {
             id="your-interests"
             eyebrow="Your interests"
             title="What are you into?"
-            sub="Pick anything. Everything below re-sorts around your answers, and nothing is a commitment."
+            sub="Your picks shape the recommendations below. Events, circles and people are examples. Saved choices can reset when the server restarts."
           >
             <InterestSelector
               catalogue={catalogue}

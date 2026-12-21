@@ -366,14 +366,7 @@ function addInterests(req: Request, res: Response): void {
   const repository = getSidequestsRepository();
   const userId = parseUserId(req.header("x-aioworld-user"));
 
-  const added: string[] = [];
-  const unknown: string[] = [];
-  for (const interestId of body.interestIds) {
-    const row = repository.addUserInterest(userId, interestId);
-    if (row) added.push(interestId);
-    else if (!repository.findInterestById(interestId)) unknown.push(interestId);
-  }
-
+  const unknown = body.interestIds.filter((id) => !repository.findInterestById(id));
   if (unknown.length > 0) {
     // All-or-nothing on an unknown id: a partial write would leave the user
     // believing they picked something that does not exist.
@@ -388,6 +381,7 @@ function addInterests(req: Request, res: Response): void {
     return;
   }
 
+  const added = body.interestIds.filter((id) => repository.addUserInterest(userId, id));
   const interests = repository
     .listUserInterests(userId)
     .map((row) => repository.findInterestById(row.interestId))

@@ -123,6 +123,14 @@ Useful direct routes in development:
 
 ---
 
+## Split Vercel deployment
+
+The [student site](https://aio-world.vercel.app/) uses the `frontend` project root. Its `frontend/vercel.json` forwards `/api/*` to the [Express project](https://ai-o-world-i11n.vercel.app/) rooted at `backend`. If the API domain changes, update that destination. Local development uses the Vite proxy on port 5000.
+
+After deploying, check [health through the frontend](https://aio-world.vercel.app/api/health), [Sidequests](https://aio-world.vercel.app/#/sidequests) and the [currency converter](https://aio-world.vercel.app/#/tools/currency-converter). The health URL should return JSON. Check both resume tools by opening each route directly and choosing a text PDF. The PDF reader and worker load in the browser when a file is selected.
+
+Campus notices and Sidequests events are examples. The Sidequests repository stores selections in server memory, so a restart or another server instance can lose them. The student directory bookmarks and study notes use separate local browser storage.
+
 ## Verification
 
 Unit tests use Node.js's built-in `node:test` and `node:assert/strict` with zero third-party test runner dependencies.
@@ -130,6 +138,7 @@ Unit tests use Node.js's built-in `node:test` and `node:assert/strict` with zero
 ```bash
 # Run the complete test suite
 npm --prefix frontend test
+npm --prefix backend test
 
 # Watch mode during development
 npm --prefix frontend run test:watch
