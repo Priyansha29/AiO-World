@@ -98,13 +98,6 @@
   color: var(--muted);
 }
 
-.boredom__brand-mark {
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
-  background: var(--accent);
-  transform: rotate(45deg);
-}
 
 .boredom__close {
   display: inline-flex;

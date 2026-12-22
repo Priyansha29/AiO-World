@@ -238,7 +238,7 @@ export default function BoredomExperience({ open, anchorRef, onClose }) {
 
             <div className="boredom__chrome">
               <p className="boredom__brand">
-                <span className="boredom__brand-mark" aria-hidden="true" />
+                <img src="/sheep.png" width="32" height="32" alt="" />
                 AiO World
               </p>
               <button
