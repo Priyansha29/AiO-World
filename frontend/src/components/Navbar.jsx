@@ -25,9 +25,7 @@ function Navbar() {
   return (
     <header className="navbar">
       <a className="navbar__brand" href="#top" aria-label="AiO World home">
-        <span className="navbar__mark" aria-hidden="true">
-          A
-        </span>
+        <img className="navbar__mark" src="/sheep.png" width="38" height="38" alt="" />
         <span className="navbar__name">AiO World</span>
       </a>
       <nav className="navbar__links" aria-label="Primary">

@@ -434,6 +434,7 @@ export default function ElsewhereHero({
       {/* NAVIGATION */}
       <header className="ew-nav" style={{ ...rise(0) }}>
         <a href="#" className="ew-brand">
+          <img src="/sheep.png" width="42" height="42" alt="" />
           {brand}
         </a>
         <nav aria-label={brand} className="ew-links">
@@ -580,7 +581,7 @@ const iconButtonStyle: CSSProperties = {
 /* Scoped to class names starting with "ew-". */
 const css = `
 .ew-nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(14px,3vh,24px) clamp(14px,3vw,28px)}
-.ew-brand{font-weight:500;font-size:clamp(11px,1.6vw,13px);letter-spacing:.35em;text-transform:uppercase;color:rgba(245,243,236,.75);text-decoration:none}
+.ew-brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:500;font-size:clamp(11px,1.6vw,13px);letter-spacing:.35em;text-transform:uppercase;color:rgba(245,243,236,.75);text-decoration:none}
 .ew-links{display:flex;gap:clamp(18px,2.6vw,32px)}
 .ew-link{position:relative;font-size:14px;color:rgba(245,243,236,.82);text-decoration:none;transition:color .3s}
 .ew-link::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}

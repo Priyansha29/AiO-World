@@ -33,24 +33,11 @@
 }
 
 .navbar__mark {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 .navbar__brand:hover .navbar__mark {
   transform: scale(1.06);
-  background: var(--accent);
-  color: var(--accent-ink);
 }
 
 .navbar__name {

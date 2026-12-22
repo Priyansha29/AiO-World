@@ -12,7 +12,7 @@ function Footer() {
             title={night ? 'Close the night sky' : 'Tap three times'}
             aria-label={night ? 'Close the night sky' : 'AiO secret, tap three times'}
             onClick={() => setTaps(night ? 0 : taps + 1)}>
-            {night ? '✦' : taps ? '·'.repeat(taps) : 'A'}
+            {night ? '✦' : taps ? '·'.repeat(taps) : <img src="/sheep.png" width="40" height="40" alt="" />}
           </button>
           <span className="footer__name">AiO World</span>
         </div>

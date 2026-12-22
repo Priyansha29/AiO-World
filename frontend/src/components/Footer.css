@@ -31,11 +31,11 @@
 .footer__mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
   color: var(--ink);
   font-weight: 600;
   font-size: 15px;
@@ -45,8 +45,6 @@
 
 .footer__brand:hover .footer__mark {
   transform: scale(1.06);
-  background: var(--ink);
-  color: var(--bg);
 }
 
 .footer__name {
@@ -82,4 +80,3 @@
 .footer__secret h2 { font-size: 1.55rem; margin-bottom: .4rem; }
 .footer__secret a { color: var(--peach); text-decoration: underline; }
 .footer__secret strong { color: var(--peach); }
-.footer__mark { min-width: 44px; height: 44px; }
